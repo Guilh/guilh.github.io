@@ -173,6 +173,20 @@ nav[aria-label="Main"].is-scrolled{
 .player-yt:hover{color:var(--accent);border-color:var(--accent);}
 
 .queue{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);}
+/* Desktop: the playlist matches the player's height and scrolls inside it.
+   contain:size keeps the list from setting the row height; stretch fills it. */
+@media (min-width:901px){
+  .screen-grid{align-items:stretch;}
+  .queue{
+    contain:size;overflow-y:auto;overscroll-behavior:contain;
+    scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+  }
+  /* Fade the bottom edge while more videos sit below; script.js sets .has-more. */
+  .queue.has-more{
+    -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 72px),transparent);
+    mask-image:linear-gradient(to bottom,#000 calc(100% - 72px),transparent);
+  }
+}
 .q{
   display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:start;
   padding:16px 8px;border-bottom:1px solid var(--line);transition:background .25s;

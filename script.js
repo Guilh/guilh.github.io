@@ -22,6 +22,18 @@ if (toggle && extra) {
   });
 }
 
+// Recent videos: on desktop the playlist scrolls inside the player's height. Fade its
+// bottom edge while more videos sit below, and drop the fade once the end is in view.
+const list = document.querySelector(".queue");
+
+if (list) {
+  const update = () =>
+    list.classList.toggle("has-more", list.scrollHeight - list.scrollTop - list.clientHeight > 2);
+  list.addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  update();
+}
+
 // Recent videos: every item is a plain YouTube link; with JS it plays in place instead.
 // Pages opened straight from disk have no origin and YouTube refuses those embeds, so
 // the links are left alone there.
