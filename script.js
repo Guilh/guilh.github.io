@@ -23,12 +23,15 @@ if (toggle && extra) {
 }
 
 // Recent videos: on desktop the playlist scrolls inside the player's height. Fade its
-// bottom edge while more videos sit below, and drop the fade once the end is in view.
+// bottom edge while more videos sit below, and its top edge once some have scrolled
+// up out of view; each fade drops away when that end is in view.
 const list = document.querySelector(".queue");
 
 if (list) {
-  const update = () =>
+  const update = () => {
     list.classList.toggle("has-more", list.scrollHeight - list.scrollTop - list.clientHeight > 2);
+    list.classList.toggle("has-above", list.scrollTop > 2);
+  };
   list.addEventListener("scroll", update, { passive: true });
   addEventListener("resize", update);
   update();

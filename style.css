@@ -152,6 +152,15 @@ nav[aria-label="Main"].is-scrolled{
 .bio p{margin:0;font-size:21px;line-height:1.68;color:var(--ink);}
 .bio a{color:var(--accent);border-bottom:1px solid rgba(94,99,64,0.35);transition:.2s;}
 .bio a:hover{background:var(--accent);color:var(--paper);border-color:var(--accent);}
+/* Wider screens: center the About text on the photo itself, not on photo + caption.
+   The caption box is a fixed height (name + two lines of stats), and the text column gets
+   the same space below it, so centering both columns lines up photo and text centers. */
+@media (min-width:901px){
+  .profile{--cap-h:calc(18px + 17px*1.7 + 4px + 13.5px*1.7*2);}
+  .profile-grid{align-items:center;}
+  .portrait figcaption{min-height:calc(var(--cap-h) - 18px);align-content:start;}
+  .profile-body{padding:0 0 var(--cap-h);}
+}
 
 /* ── Recent videos ───────────────────────────────────────────── */
 .screen{padding:80px 0;background:var(--paper-2);border-bottom:1px solid var(--line);}
@@ -194,10 +203,20 @@ nav[aria-label="Main"].is-scrolled{
     contain:size;overflow-y:auto;overscroll-behavior:contain;
     scrollbar-width:thin;scrollbar-color:var(--line) transparent;
   }
-  /* Fade the bottom edge while more videos sit below; script.js sets .has-more. */
+  /* Fade the bottom edge while more videos sit below (.has-more), and the top edge once
+     some have scrolled up (.has-above); script.js sets both. The top fade starts just
+     under the list's 1px top border so the line stays solid. */
   .queue.has-more{
     -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 72px),transparent);
     mask-image:linear-gradient(to bottom,#000 calc(100% - 72px),transparent);
+  }
+  .queue.has-above{
+    -webkit-mask-image:linear-gradient(to bottom,#000 1px,transparent 1px,#000 72px);
+    mask-image:linear-gradient(to bottom,#000 1px,transparent 1px,#000 72px);
+  }
+  .queue.has-above.has-more{
+    -webkit-mask-image:linear-gradient(to bottom,#000 1px,transparent 1px,#000 72px,#000 calc(100% - 72px),transparent);
+    mask-image:linear-gradient(to bottom,#000 1px,transparent 1px,#000 72px,#000 calc(100% - 72px),transparent);
   }
 }
 .q{
