@@ -261,7 +261,6 @@ section.blk + section.blk{border-top:1px solid var(--line);}   /* only where two
 .scene-night .dog{--ln:var(--espresso);--face:#CFC9C2;--coat:#84372A;--copper:#C08055;--nose:#3A1711;}
 .s-b,.s-k,.s-d,.s-c,.s-l,.s-m,.s-h,.s-mi{fill:none;stroke:var(--ln);stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;}
 .s-b{fill:var(--face);}                                        /* outlined shape */
-.s-screen{fill:var(--paper-2);}                                /* laptop screen */
 .s-l{fill:var(--spot);}                                        /* spot color */
 .s-m{fill:var(--solid);stroke:var(--solid);stroke-width:.6;}   /* solid */
 .s-h{stroke:var(--solid);stroke-width:4;}                      /* heavy line */
