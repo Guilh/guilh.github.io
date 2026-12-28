@@ -7,6 +7,34 @@ if (nav) {
   update();
 }
 
+// Hero drawing: the mic sways and settles, the dog looks up and wags, and the camera tilts to
+// reframe. It plays once when the drawing comes into view, then again when someone points at
+// (or taps) any of them.
+// The movements themselves are in style.css, which leaves them out for reduced motion.
+const scene = document.querySelector(".hero .scene");
+
+if (scene) {
+  const mic = scene.querySelector(".mic");
+  const dog = scene.querySelector(".dog");
+  const cam = scene.querySelector(".cam");
+  const move = (part) => part.classList.add("is-moving");
+
+  [mic, dog, cam].forEach((part) => part.addEventListener("pointerenter", () => move(part)));
+  scene.addEventListener("animationend", (e) => {
+    if (e.animationName === "mic-sway") mic.classList.remove("is-moving");
+    if (e.animationName === "dog-look") dog.classList.remove("is-moving");
+    if (e.animationName === "cam-tilt") cam.classList.remove("is-moving");
+  });
+
+  new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    setTimeout(move, 500, mic);
+    setTimeout(move, 1300, dog);
+    setTimeout(move, 2600, cam);
+  }, { threshold: 0.6 }).observe(scene);
+}
+
 // Courses: reveal the full list from the curated view.
 const toggle = document.querySelector(".courses-toggle");
 const extra = document.getElementById("courses-extra");

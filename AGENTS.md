@@ -16,9 +16,9 @@ Personal site for Guil Hernandez, served at https://guilhernandez.com by GitHub 
 | --- | --- |
 | `index.html` | All page content. Content lives in HTML for SEO; nothing is rendered by JS. |
 | `style.css` | Design system. Tokens live in `:root`. |
-| `script.js` | Frosted nav on scroll, the "View all courses" toggle, and the Recent videos player. |
-| `assets/` | `guil.jpg` (About portrait), `banner-bg.jpg` (studio photo: faded hero backdrop and footer background). |
-| `og-image.jpg` | 1200×630 link-preview image (portrait, name, headline, learner count). |
+| `script.js` | Frosted nav on scroll, the hero drawing's small movements, the "View all courses" toggle, and the Recent videos player. |
+| `assets/` | `guil.jpg` (About portrait), `banner-bg.jpg` (studio photo; no longer used on the page). |
+| `og-image.jpg` | 1200×630 link-preview image (portrait, name, headline, learner count, the dog). |
 | `192.png`, `512.png`, `manifest.webmanifest` | Icons and web manifest. |
 | `llms.txt` | Plain-text summary of the site for AI assistants. Must mirror `index.html`. |
 | `robots.txt`, `sitemap.xml` | Allow all crawlers, including AI crawlers; point them at the one page. |
@@ -43,7 +43,7 @@ Courses, Speaking, and Writing are lists of links. Every entry uses this exact m
 
 - Newest entries go first.
 - `#courses` has two lists: the curated `.list` shown by default (keep it at 8 items), and `#courses-extra`, hidden until "View all courses" is clicked.
-- `#speaking` and `#writing` sit side by side in the `.twoup` section.
+- `#speaking` and `#writing` stack in the `.talks` section: heading in a left column, list on the right.
 - Escape `&` as `&amp;` in titles and platforms.
 
 ### Recent videos (`#videos`)
@@ -78,9 +78,13 @@ When you change content in `index.html`, check these too:
 
 The site is deliberately editorial and refined. Keep it that way.
 
-- Use only the tokens in `style.css` `:root`: oat paper, espresso ink, olive accent, ochre. Don't introduce new colors ad hoc.
+- Use only the tokens in `style.css` `:root`: cool paper, charcoal ink, oxblood accent, copper. Don't introduce new colors ad hoc.
 - Type: Fraunces (display, italic serif kickers) and Inter (body).
 - Corners: the portrait and video player share `--radius` (10px). Everything else stays square or nearly square.
+- The hero and footer drawings are inline SVG in `index.html` (`.scene`), the same studio by day and after dark. Keep them simple: thin line, solid ink, one spot color. Draw real things from photos (the camera is the actual teleprompter rig in `assets/banner-bg.jpg`), not generic icons. Colors come from the variables on `.scene`, `.scene-night`, and `.scene-night .dog` in `style.css`.
+- Every line must separate two things. No top border on a list (its heading already starts it), and no border where the background color already changes. The only section divider is between two sections that share a background.
+- Align to shared edges: row text, thumbnails, and headings start on the same left edge, and right-hand labels end on the same right edge.
+- The hero drawing moves a little: the mic sways, the camera tilts, the dog looks up, wags, and blinks. Movements are brief, answer an arrival or a pointer, and are switched off for reduced motion. Don't add constant or looping motion beyond the rare blink and ear flick.
 - No em dashes in copy.
 - No monospace, code, or terminal motifs. No pulsing or decorative dots. No background grids or line patterns. No generic "AI startup" look (terracotta on cream, mono uppercase eyebrows, cursor glows).
 - No stats that reveal age, such as years of experience.

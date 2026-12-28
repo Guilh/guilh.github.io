@@ -1,21 +1,21 @@
 /* ────────────────────────────────────────────────────────────────
    Guil Hernandez · guilhernandez.com
    Editorial design system
-   Palette: warm oat paper · espresso ink · olive accent · ochre
+   Palette: cool paper · charcoal ink · oxblood accent · copper
    Type: Fraunces (display) · Inter (body)
    ──────────────────────────────────────────────────────────────── */
 
 :root{
-  --paper:#EEE9DF;      /* warm oat */
-  --paper-2:#E9E0CC;    /* warm hover / quiet panel */
-  --ink:#282218;        /* warm espresso */
-  --soft:#57503F;       /* body */
-  --muted:#8C8473;      /* captions / meta */
-  --line:rgba(40,34,24,0.15);
-  --accent:#5E6340;     /* muted olive, structural accent */
-  --accent-deep:#474B2F;
-  --ochre:#AE8347;      /* faint warm complement */
-  --espresso:#221E15;   /* footer base */
+  --paper:#EEF0EF;      /* cool studio white */
+  --paper-2:#DFE3E3;    /* hover / quiet panel */
+  --ink:#22262B;        /* charcoal */
+  --soft:#474D54;       /* body */
+  --muted:#5F666D;      /* captions / meta */
+  --line:rgba(34,38,43,0.17);
+  --accent:#74291C;     /* oxblood */
+  --accent-deep:#551C12;
+  --ochre:#C77A45;      /* copper complement */
+  --espresso:#1C1F23;   /* footer base */
   --serif:'Fraunces',Georgia,serif;
   --sans:'Inter',system-ui,sans-serif;
   --radius:10px;        /* portrait + video player */
@@ -45,14 +45,15 @@ section[id],footer[id]{scroll-margin-top:calc(var(--nav-h) + 12px);}
   font-family:var(--serif);font-weight:500;font-size:clamp(36px,3.9vw,54px);
   letter-spacing:-0.02em;line-height:1.02;margin:0;
 }
-.list{border-top:1px solid var(--line);}
+/* Lines only go between rows, never on top of a list: the heading and space already start it.
+   Row text lines up with the heading; the hover color bleeds past it on both sides. */
 .list a{
   display:grid;grid-template-columns:1fr auto;gap:20px 28px;align-items:baseline;
-  padding:28px 10px;border-bottom:1px solid var(--line);
-  transition:background .25s,padding .25s;
+  padding:28px 0;border-bottom:1px solid var(--line);
+  transition:background .25s,box-shadow .25s;
 }
 .list a:last-child{border-bottom:0;}
-.list a:hover{background:var(--paper-2);padding-left:18px;padding-right:18px;}
+.list a:hover{background:var(--paper-2);box-shadow:-16px 0 0 var(--paper-2),16px 0 0 var(--paper-2);}
 .list .t{
   font-family:var(--serif);font-size:21px;font-weight:400;letter-spacing:-0.005em;line-height:1.28;
   transition:color .2s;
@@ -70,18 +71,17 @@ section[id],footer[id]{scroll-margin-top:calc(var(--nav-h) + 12px);}
 .arw{display:inline-block;transition:transform .25s;}
 .cta:hover .arw,.foot-email:hover .arw{transform:translateX(4px);}
 
-/* ── Nav: frosted bar over the hero photo ────────────────────── */
+/* ── Nav: frosted bar ───────────────────────────────────────── */
 nav[aria-label="Main"]{
   position:sticky;top:0;z-index:30;
-  background:rgba(246,242,235,0.62);
+  background:rgba(240,242,242,0.8);
   -webkit-backdrop-filter:blur(18px) saturate(1.12);
   backdrop-filter:blur(18px) saturate(1.12);
-  box-shadow:0 14px 34px -26px rgba(40,34,24,0.38);
+  box-shadow:0 14px 34px -26px rgba(28,31,35,0.38);
   transition:background .35s ease,box-shadow .35s ease;
 }
 nav[aria-label="Main"].is-scrolled{
-  background:rgba(246,242,235,0.8);
-  box-shadow:0 16px 38px -22px rgba(40,34,24,0.42);
+  box-shadow:0 16px 38px -22px rgba(28,31,35,0.42);
 }
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h);}
 .word{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-0.01em;}
@@ -90,33 +90,22 @@ nav[aria-label="Main"].is-scrolled{
 .nav-links a:hover{border-color:var(--ink);color:var(--ink);}
 
 /* ── Hero ────────────────────────────────────────────────────── */
-/* Pulled up under the nav so the studio photo runs behind the frosted bar. */
+/* The drawn studio stands on the hero's bottom edge; its floor line is the divider. */
 .hero{
   position:relative;overflow:hidden;isolation:isolate;
-  margin-top:calc(-1 * var(--nav-h));background:var(--paper);border-bottom:1px solid var(--line);
+  margin-top:calc(-1 * var(--nav-h));background:var(--paper);
 }
-.hero-bg{
-  /* Shifted right and oversized so the camera rig on the photo's right edge falls out of frame. */
-  position:absolute;top:0;bottom:0;left:16%;z-index:-1;width:110%;height:100%;
-  object-fit:cover;object-position:50% 50%;
-  filter:grayscale(1) sepia(0.4) contrast(0.92) brightness(1.04);
-  opacity:0.19;mix-blend-mode:multiply;pointer-events:none;
-  -webkit-mask-image:linear-gradient(90deg,transparent 8%,rgba(0,0,0,0.45) 42%,#000 82%),linear-gradient(180deg,rgba(0,0,0,0.55) 0%,#000 34%);
-  -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(90deg,transparent 8%,rgba(0,0,0,0.45) 42%,#000 82%),linear-gradient(180deg,rgba(0,0,0,0.55) 0%,#000 34%);
-  mask-composite:intersect;
-}
-.hero-in{padding-top:calc(var(--nav-h) + 80px);padding-bottom:84px;}
+.hero-in{position:relative;padding-top:calc(var(--nav-h) + 80px);padding-bottom:172px;}
+.hero .scene{position:absolute;right:48px;bottom:0;width:630px;}
 .hero-kicker{margin:0 0 32px;}
 .hero h1{
   font-family:var(--serif);font-weight:500;font-size:clamp(46px,8.1vw,126px);
   line-height:0.99;letter-spacing:-0.028em;margin:0 0 34px;max-width:20ch;text-wrap:balance;
 }
-.hero h1 .it{font-style:italic;}
 /* Custom ampersand: Fraunces' own "&" (opsz 144, wght 400) with its wrap-around swash
    redrawn as an upturned tail. Inline SVG sized in em, so it scales with the headline.
-   .nw keeps it on the same line as "create"; .vh keeps a real "&" for screen readers and copy. */
-.hero h1 .nw{white-space:nowrap;}
+   .nw keeps it on the same line as "create" (inline-block, or phones overflow with text-wrap:balance); .vh keeps a real "&" for screen readers and copy. */
+.hero h1 .nw{display:inline-block;white-space:nowrap;}
 .hero h1 .amp{color:var(--accent);}
 .amp-glyph{
   display:inline-block;width:1.1147em;height:0.8844em;vertical-align:-0.0264em;
@@ -135,12 +124,12 @@ nav[aria-label="Main"].is-scrolled{
 .socials svg{width:19px;height:19px;display:block;}
 
 /* ── About: portrait + bio ───────────────────────────────────── */
-.profile{padding:80px 0;border-bottom:1px solid var(--line);}
+.profile{padding:80px 0;}
 .profile-grid{display:grid;grid-template-columns:minmax(0,0.31fr) minmax(0,0.69fr);gap:84px;align-items:start;}
 .portrait{margin:0;display:grid;gap:18px;}
 .portrait img{
   display:block;width:100%;height:auto;aspect-ratio:5/6;object-fit:cover;object-position:50% 40%;
-  border-radius:var(--radius);filter:grayscale(0.18) sepia(0.2) saturate(1.02) contrast(1.02);
+  border-radius:var(--radius);
 }
 .portrait figcaption{display:grid;gap:4px;}
 .cap-name{font-family:var(--serif);font-size:17px;font-style:italic;color:var(--ink);}
@@ -150,7 +139,7 @@ nav[aria-label="Main"].is-scrolled{
 .profile-body > .kicker{margin:0 0 22px;font-weight:400;}
 .bio{display:grid;gap:24px;max-width:56ch;}
 .bio p{margin:0;font-size:21px;line-height:1.68;color:var(--ink);}
-.bio a{color:var(--accent);border-bottom:1px solid rgba(94,99,64,0.35);transition:.2s;}
+.bio a{color:var(--accent);border-bottom:1px solid rgba(116,41,28,0.4);transition:.2s;}
 .bio a:hover{background:var(--accent);color:var(--paper);border-color:var(--accent);}
 /* Wider screens: center the About text on the photo itself, not on photo + caption.
    The caption box is a fixed height (name + two lines of stats), and the text column gets
@@ -163,7 +152,7 @@ nav[aria-label="Main"].is-scrolled{
 }
 
 /* ── Recent videos ───────────────────────────────────────────── */
-.screen{padding:80px 0;background:var(--paper-2);border-bottom:1px solid var(--line);}
+.screen{padding:80px 0;background:var(--paper-2);}
 .screen .blk-head{margin-bottom:36px;}
 .screen-grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:48px;align-items:start;}
 
@@ -175,11 +164,11 @@ nav[aria-label="Main"].is-scrolled{
   width:78px;height:78px;border-radius:50%;
   display:grid;place-items:center;
   background:var(--paper);color:var(--accent);
-  box-shadow:0 8px 30px rgba(34,30,21,0.3);
+  box-shadow:0 8px 30px rgba(28,31,35,0.3);
   transition:background .2s,transform .25s;
 }
 .player-play svg{width:24px;height:24px;}
-.player-frame:hover .player-play{background:#FFFCF3;transform:scale(1.06);}
+.player-frame:hover .player-play{background:#fff;transform:scale(1.06);}
 .player-play:focus-visible{outline:2px solid var(--paper);outline-offset:4px;border-radius:50%;}
 .player-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3;}
 .player-frame.is-playing .player-play{display:none;}
@@ -194,7 +183,7 @@ nav[aria-label="Main"].is-scrolled{
 .player-yt{justify-self:start;margin-top:8px;font-size:14.5px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .2s,border-color .2s;}
 .player-yt:hover{color:var(--accent);border-color:var(--accent);}
 
-.queue{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);}
+.queue{list-style:none;margin:-16px 0 0;padding:0;}   /* first thumbnail lines up with the player */
 /* Desktop: the playlist matches the player's height and scrolls inside it.
    contain:size keeps the list from setting the row height; stretch fills it. */
 @media (min-width:901px){
@@ -204,33 +193,31 @@ nav[aria-label="Main"].is-scrolled{
     scrollbar-width:thin;scrollbar-color:var(--line) transparent;
   }
   /* Fade the bottom edge while more videos sit below (.has-more), and the top edge once
-     some have scrolled up (.has-above); script.js sets both. The top fade starts just
-     under the list's 1px top border so the line stays solid. */
+     some have scrolled up (.has-above); script.js sets both. */
   .queue.has-more{
     -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 72px),transparent);
     mask-image:linear-gradient(to bottom,#000 calc(100% - 72px),transparent);
   }
   .queue.has-above{
-    -webkit-mask-image:linear-gradient(to bottom,#000 1px,transparent 1px,#000 72px);
-    mask-image:linear-gradient(to bottom,#000 1px,transparent 1px,#000 72px);
+    -webkit-mask-image:linear-gradient(to bottom,transparent,#000 72px);
+    mask-image:linear-gradient(to bottom,transparent,#000 72px);
   }
   .queue.has-above.has-more{
-    -webkit-mask-image:linear-gradient(to bottom,#000 1px,transparent 1px,#000 72px,#000 calc(100% - 72px),transparent);
-    mask-image:linear-gradient(to bottom,#000 1px,transparent 1px,#000 72px,#000 calc(100% - 72px),transparent);
+    -webkit-mask-image:linear-gradient(to bottom,transparent,#000 72px,#000 calc(100% - 72px),transparent);
+    mask-image:linear-gradient(to bottom,transparent,#000 72px,#000 calc(100% - 72px),transparent);
   }
 }
 .q{
   display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:start;
-  padding:16px 8px;border-bottom:1px solid var(--line);transition:background .25s;
+  padding:16px 0;border-bottom:1px solid var(--line);
 }
 .queue li:last-child .q{border-bottom:0;}
-.q:hover{background:rgba(238,233,223,0.7);}
 .q-thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:5px;background:var(--espresso);}
-.q-thumb img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(0.55) sepia(0.28) brightness(0.96);transition:filter .3s;}
+.q-thumb img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(0.4);transition:filter .3s;}
 .q:hover .q-thumb img,.q[aria-current="true"] .q-thumb img{filter:none;}
 .q-rt{
   position:absolute;right:5px;bottom:5px;padding:1px 6px;border-radius:2px;
-  background:rgba(34,30,21,0.84);color:var(--paper);font-size:11.5px;line-height:1.5;font-variant-numeric:tabular-nums;
+  background:rgba(28,31,35,0.84);color:var(--paper);font-size:11.5px;line-height:1.5;font-variant-numeric:tabular-nums;
 }
 .q[aria-current="true"] .q-rt{display:none;}
 .q[aria-current="true"] .q-thumb::after{
@@ -243,60 +230,131 @@ nav[aria-label="Main"].is-scrolled{
 .q-m{font-size:13px;color:var(--muted);}
 
 /* ── Sections ────────────────────────────────────────────────── */
-section.blk{padding:80px 0;border-bottom:1px solid var(--line);}
+section.blk{padding:80px 0;}
+section.blk + section.blk{border-top:1px solid var(--line);}   /* only where two sections share a background */
 .blk-head{margin-bottom:40px;}
 .list-more{margin-top:44px;}
+.courses-extra{border-top:1px solid var(--line);}   /* the divider between the 8th and 9th course */
 .courses-extra[hidden]{display:none;}
-.twoup{display:grid;grid-template-columns:1fr 1fr;gap:64px;}
-.twoup .title{font-size:clamp(30px,3vw,40px);}
-.twoup .blk-head{margin-bottom:32px;}
+#courses .blk-head{margin-bottom:20px;}   /* + the first row's own padding */
+
+/* Speaking and Writing: heading in a left column that follows the scroll, rows on the right */
+.talks > div{display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:48px;align-items:start;}
+.talks > div + div{margin-top:112px;}
+.talks .title{font-size:clamp(34px,3.4vw,48px);}
+.talks .list{margin-top:-20px;}   /* first title sits on the same line as the kicker */
+.talks .blk-head{margin:0;position:sticky;top:calc(var(--nav-h) + 36px);}
+.talks .list a{padding-top:22px;padding-bottom:22px;}
+
+/* ── The drawn studio (hero and footer) ──────────────────────── */
+/* Three ingredients only: thin line, solid ink, one spot color. Each shape's class says which.
+   Colors come from the variables below, so .scene-night is the same drawing after dark. */
+.scene{
+  --ln:var(--ink);--face:var(--paper);--solid:var(--ink);--spot:var(--accent);--copper:var(--ochre);
+  --coat:var(--accent);--nose:var(--ink);
+  display:block;overflow:visible;pointer-events:none;
+}
+.scene-night{
+  --ln:#9AA2AA;--face:var(--espresso);--solid:#5C656E;--spot:#E59A5C;--copper:#E59A5C;
+}
+/* After dark the dog keeps its daytime coloring, dimmed: light fur, red coat, dark nose */
+.scene-night .dog{--ln:var(--espresso);--face:#CFC9C2;--coat:#84372A;--copper:#C08055;--nose:#3A1711;}
+.s-b,.s-k,.s-d,.s-c,.s-l,.s-m,.s-h,.s-mi{fill:none;stroke:var(--ln);stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;}
+.s-b{fill:var(--face);}                                        /* outlined shape */
+.s-screen{fill:var(--paper-2);}                                /* laptop screen */
+.s-l{fill:var(--spot);}                                        /* spot color */
+.s-m{fill:var(--solid);stroke:var(--solid);stroke-width:.6;}   /* solid */
+.s-h{stroke:var(--solid);stroke-width:4;}                      /* heavy line */
+.s-d{stroke-width:1.3;}                                        /* fine lines */
+.s-c{stroke-width:1.6;}
+.s-mi{stroke:var(--face);stroke-width:1.2;}                    /* light line on a solid */
+.s-z{fill:var(--spot);}                                        /* lit windows */
+.s-beam{fill:var(--spot);opacity:.1;}                          /* lamplight */
+/* The Australian Shepherd: --coat sets the coat color */
+.s-w{fill:var(--face);}
+.s-p{fill:var(--copper);}
+.s-dn{fill:var(--nose);}
+.s-dr,.s-dh,.s-ds,.s-df{fill:var(--coat);stroke:var(--coat);stroke-width:1.9;stroke-linejoin:round;}
+.s-dr{stroke-width:.6;}
+.s-ds{fill:none;}
+.s-df{fill:var(--face);}
+.s-de{fill:var(--coat);stroke:var(--face);stroke-width:1.8;stroke-linejoin:round;}
+
+/* Small movements in the hero. script.js adds .is-moving to the mic, dog and camera once when the
+   drawing comes into view, and again when someone points at them. In between, the dog only
+   blinks and flicks an ear now and then. Nothing here runs with reduced motion on. */
+.hit{fill:none;}
+.hero .mic,.hero .dog,.hero .cam{pointer-events:auto;}
+.hero .mic .hit{pointer-events:all;}
+.mic{transform-origin:460px -346px;}        /* where it hangs from the pole */
+.cam-top{transform-origin:96px -143px;}     /* the tripod head */
+.dog-tail{transform-origin:535px 0;}
+.dog-head{transform-origin:496px -86px;}    /* the neck */
+.dog-ear{transform-box:fill-box;transform-origin:35% 10%;}
+.dog-eye{transform-box:fill-box;transform-origin:center;}
+@media (prefers-reduced-motion:no-preference){
+  .mic.is-moving{animation:mic-sway 3.6s ease-in-out;}
+  .cam.is-moving .cam-top{animation:cam-tilt 3.4s cubic-bezier(.45,0,.2,1);}
+  .dog.is-moving .dog-head{animation:dog-look 2.4s cubic-bezier(.4,0,.2,1);}
+  .dog.is-moving .dog-tail{animation:dog-wag .34s ease-in-out .3s 5;}
+  .hero .dog-eye{animation:dog-blink 6.5s linear infinite;}
+  .hero .dog-ear{animation:dog-ear 17s ease-in-out 5s infinite;}
+}
+@keyframes mic-sway{12%{transform:rotate(6deg);}30%{transform:rotate(-4.4deg);}48%{transform:rotate(3deg);}66%{transform:rotate(-1.7deg);}84%{transform:rotate(.7deg);}}
+@keyframes cam-tilt{25%,40%{transform:rotate(-7deg);}70%,80%{transform:rotate(5deg);}}
+@keyframes dog-look{22%,68%{transform:rotate(7deg);}}
+@keyframes dog-wag{50%{transform:rotate(-17deg);}}   /* lifts only, so it never dips below the floor */
+@keyframes dog-blink{0%,96.6%,100%{transform:none;}98%,98.6%{transform:scaleY(.12);}}
+@keyframes dog-ear{0%,97%,100%{transform:none;}98%{transform:rotate(-9deg);}99%{transform:rotate(3deg);}}
 
 /* ── Footer ──────────────────────────────────────────────────── */
 footer{position:relative;background:var(--espresso);color:var(--paper);overflow:hidden;}
-.foot-bg{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;
-  filter:grayscale(1) sepia(0.4) saturate(1.15) brightness(0.62) contrast(0.92);opacity:0.34;z-index:0;
-}
-footer::after{
-  content:"";position:absolute;inset:0;z-index:0;
-  background:linear-gradient(95deg,rgba(34,30,21,0.84) 0%,rgba(34,30,21,0.68) 52%,rgba(34,30,21,0.56) 100%);
-}
-.foot-in{position:relative;z-index:1;padding-top:88px;padding-bottom:56px;}
-.foot-kicker{font-family:var(--serif);font-style:italic;font-size:20px;color:#C4A96B;margin:0 0 18px;}
+.foot-in{padding-top:88px;padding-bottom:56px;}
+.foot-kicker{font-family:var(--serif);font-style:italic;font-size:20px;color:#DE9A69;margin:0 0 18px;}
 .foot-big{
   font-family:var(--serif);font-weight:500;font-size:clamp(46px,6vw,86px);line-height:1.01;
   letter-spacing:-0.02em;margin:0 0 26px;
 }
-.foot-p{font-size:17px;line-height:1.65;color:rgba(238,233,223,0.78);max-width:48ch;margin:0 0 42px;}
+.foot-p{font-size:17px;line-height:1.65;color:rgba(238,240,239,0.78);max-width:48ch;margin:0 0 42px;}
 .foot-email{
   display:inline-flex;align-items:center;gap:12px;font-family:var(--serif);
   font-size:clamp(19px,2vw,24px);background:var(--paper);color:var(--espresso);
   padding:16px 34px;border-radius:999px;transition:background .2s,transform .2s;
 }
-.foot-email:hover{background:#FFFCF3;transform:translateY(-2px);}
+.foot-email:hover{background:#fff;transform:translateY(-2px);}
 .foot-row{
   display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;
-  margin-top:56px;padding-top:28px;border-top:1px solid rgba(238,233,223,0.18);
+  position:relative;margin-top:56px;padding-top:28px;
 }
+.foot-row .scene{position:absolute;right:0;bottom:100%;width:622px;}
 .foot-links{display:flex;align-items:center;gap:22px;}
-.foot-links a{color:rgba(238,233,223,0.72);display:inline-flex;transition:color .2s;}
+.foot-links a{color:rgba(238,240,239,0.72);display:inline-flex;transition:color .2s;}
 .foot-links a:hover{color:var(--paper);}
 .foot-links svg{width:19px;height:19px;display:block;}
-.foot-copy{font-size:13.5px;color:rgba(238,233,223,0.55);}
+.foot-copy{font-size:13.5px;color:rgba(238,240,239,0.55);}
 
 /* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width:1100px){
+  .hero .scene,.foot-row .scene{width:540px;}
+  .talks > div{grid-template-columns:220px minmax(0,1fr);column-gap:32px;}
+}
 @media (max-width:900px){
   .wrap{padding:0 32px;}
-  .hero-in{padding-top:calc(var(--nav-h) + 48px);padding-bottom:56px;}
-  .hero-bg{opacity:0.15;left:0;width:100%;object-position:48% 50%;}
+  .hero-in{padding-top:calc(var(--nav-h) + 48px);padding-bottom:290px;}
+  .hero .scene{right:32px;}
+  .hero .scene,.foot-row .scene{width:500px;}
   .profile,.screen,section.blk{padding:56px 0;}
   .profile-grid{grid-template-columns:1fr;gap:44px;}
   .portrait{grid-template-columns:120px minmax(0,1fr);align-items:center;gap:20px;}
   .portrait img{border-radius:8px;}
   .bio p{font-size:19px;}
   .screen-grid{grid-template-columns:1fr;gap:36px;}
-  .twoup{grid-template-columns:1fr;gap:56px;}
-  .foot-in{padding-top:64px;padding-bottom:48px;}
+  .talks > div{display:block;}
+  .talks > div + div{margin-top:64px;}
+  .talks .list{margin-top:0;}
+  .talks .blk-head{position:static;margin-bottom:14px;}
+  .foot-in{padding-top:64px;padding-bottom:40px;}
+  .foot-row{margin-top:300px;}
 }
 @media (max-width:600px){
   /* Two-row nav on phones: keep the frosted layer, but don't pin it and eat the screen. */
@@ -305,6 +363,8 @@ footer::after{
   .nav-in{flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;}
   .nav-links{gap:24px;font-size:15px;}
   section[id],footer[id]{scroll-margin-top:16px;}
+  .list a{grid-template-columns:minmax(0,1fr);gap:4px;padding-top:22px;padding-bottom:22px;}
+  .list .m{text-align:left;}
   .player-play{width:62px;height:62px;}
   .player-play svg{width:20px;height:20px;}
   .q{grid-template-columns:112px minmax(0,1fr);gap:14px;}
