@@ -230,13 +230,26 @@ section.blk + section.blk{border-top:1px solid var(--line);}   /* only where two
 .courses-extra[hidden]{display:none;}
 #courses .blk-head{margin-bottom:20px;}   /* + the first row's own padding */
 
-/* Speaking and Writing: heading in a left column that follows the scroll, rows on the right */
-.talks > div{display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:48px;align-items:start;}
-.talks > div + div{margin-top:112px;}
-.talks .title{font-size:clamp(34px,3.4vw,48px);}
-.talks .list{margin-top:-20px;}   /* first title sits on the same line as the kicker */
-.talks .blk-head{margin:0;position:sticky;top:calc(var(--nav-h) + 36px);}
-.talks .list a{padding-top:22px;padding-bottom:22px;}
+/* Speaking: two balanced columns across the full page width, labels on each column's right edge.
+   Every row draws its line on top; the clip hides the one above each column, so lines only sit between rows. */
+#speaking .blk-head{margin-bottom:22px;}
+#speaking .list{columns:2;column-gap:64px;clip-path:inset(2px -16px 0);}
+#speaking .list:has(:focus-visible){clip-path:none;}   /* keep the whole focus ring */
+#speaking .list a{padding:13px 0;break-inside:avoid;border-top:1px solid var(--line);border-bottom:0;}
+#speaking .list .t,#writing .list .t{font-size:20px;line-height:1.35;}
+#speaking .list .m,#writing .list .m{font-size:14px;line-height:1.35;}
+
+/* Writing: words left, photo right, the mirror of About. Same treatment too: Guil and his real room share
+   one blue grade, the room fades into the band, and he stands on the section's bottom edge. */
+.writing{overflow:hidden;background:var(--paper-2);}
+.writing .wrap{position:relative;display:flex;align-items:center;min-height:580px;}
+.writing-text{position:relative;z-index:1;padding:66px 0;}
+.writing .list{margin-top:26px;}
+.writing .list a{display:block;padding:8px 0;border:0;line-height:1.35;}
+.writing .list a:hover{background:none;box-shadow:none;}
+.writing .list .t{margin-right:calc(8px + 0.24em);}
+.writing .list .m{display:inline-block;text-align:left;}
+.writing-photo{position:absolute;bottom:0;left:486px;width:984px;max-width:none;height:auto;display:block;}   /* the mic arm runs off the right of the page */
 
 /* ── The drawn studio (hero and footer) ──────────────────────── */
 /* Three ingredients only: thin line, solid ink, one spot color. Each shape's class says which.
@@ -329,13 +342,29 @@ footer{position:relative;background:var(--espresso);color:var(--paper);overflow:
 .foot-copy{font-size:13.5px;color:rgba(238,240,239,0.55);}
 
 /* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width:1240px){
+  .writing-photo{left:auto;right:-150px;width:900px;}
+}
 @media (max-width:1100px){
   .hero .scene,.foot-row .scene{width:540px;}
-  .talks > div{grid-template-columns:220px minmax(0,1fr);column-gap:32px;}
+  #speaking .list{column-gap:40px;}
+  #speaking .list .t,#writing .list .t{font-size:17.5px;}
+  #speaking .list .m,#writing .list .m{font-size:13.5px;}
+  .writing .wrap{min-height:520px;}
+  .writing-photo{right:-198px;width:820px;}
   .portrait{width:725px;margin-left:calc(100% - 674px);margin-bottom:0;}   /* the bio runs taller here, so he holds his size */
   .bio p{font-size:18px;}
   .cap b{font-size:clamp(18.5px,2.05vw,23px);}
   .cap i{font-size:clamp(14px,1.5vw,16.5px);}
+}
+@media (max-width:1000px){
+  #speaking .list{columns:1;}
+  #speaking .list .t,#writing .list .t{font-size:20px;}
+  #speaking .list .m,#writing .list .m{font-size:14px;}
+  /* Writing: the words first, then the photo on the section's bottom edge */
+  .writing .wrap{display:block;min-height:0;}
+  .writing-text{padding:56px 0 24px;}
+  .writing-photo{position:relative;left:50%;right:auto;translate:-50% 0;width:820px;margin-left:-12px;}
 }
 @media (max-width:900px){
   .wrap{padding:0 32px;}
@@ -351,10 +380,6 @@ footer{position:relative;background:var(--espresso);color:var(--paper);overflow:
   .cap b{font-size:23px;}
   .cap i{font-size:16.5px;}
   .screen-grid{grid-template-columns:1fr;gap:36px;}
-  .talks > div{display:block;}
-  .talks > div + div{margin-top:64px;}
-  .talks .list{margin-top:0;}
-  .talks .blk-head{position:static;margin-bottom:14px;}
   .foot-in{padding-top:64px;padding-bottom:40px;}
   .foot-row{margin-top:300px;}
 }
@@ -371,6 +396,10 @@ footer{position:relative;background:var(--espresso);color:var(--paper);overflow:
   section[id],footer[id]{scroll-margin-top:16px;}
   .list a{grid-template-columns:minmax(0,1fr);gap:4px;padding-top:22px;padding-bottom:22px;}
   .list .m{text-align:left;}
+  #speaking .list a{gap:2px;}
+  .writing .list .t{margin-right:0;}
+  .writing .list .m{display:block;margin-top:2px;}
+  .writing-photo{width:640px;margin-left:-10px;}
   .player-play{width:62px;height:62px;}
   .player-play svg{width:20px;height:20px;}
   .q{grid-template-columns:112px minmax(0,1fr);gap:14px;}
