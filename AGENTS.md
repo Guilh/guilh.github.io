@@ -17,7 +17,7 @@ Personal site for Guil Hernandez, served at https://guilhernandez.com by GitHub 
 | `index.html` | All page content. Content lives in HTML for SEO; nothing is rendered by JS. |
 | `style.css` | Design system. Tokens live in `:root`. |
 | `script.js` | Frosted nav on scroll, the hero drawing's small movements, the "View all courses" toggle, and the Recent videos player. |
-| `assets/` | `guil.jpg` (About portrait), `banner-bg.jpg` (studio photo; no longer used on the page). |
+| `assets/` | `guil-portrait.webp` (About portrait: `guil.jpg` in natural color, on a transparent background), `guil.jpg` (original photo, used by the JSON-LD), `banner-bg.jpg` (studio photo; no longer used on the page). |
 | `og-image.jpg` | 1200×630 link-preview image (portrait, name, headline, learner count, the dog). |
 | `192.png`, `512.png`, `manifest.webmanifest` | Icons and web manifest. |
 | `llms.txt` | Plain-text summary of the site for AI assistants. Must mirror `index.html`. |
@@ -67,7 +67,7 @@ The list holds about five YouTube videos. Each item is a real link, so it works 
 When you change content in `index.html`, check these too:
 
 - `llms.txt`: every list entry (including Videos), the bio, and contact links.
-- Stats: the About bio and portrait caption ("550,000+ learners · 150+ courses · 7+ platforms").
+- Stats: the About bio and its caption ("550,000+ learners · 150+ courses · 7+ platforms").
 - `<meta name="description">` plus the Open Graph and Twitter tags in `<head>`.
 - The JSON-LD block in `<head>`: the Person description and profile links, and the VideoObject, which must match the featured video.
 - The date of any content change: `dateModified` in the JSON-LD and `<lastmod>` in `sitemap.xml`.
@@ -80,11 +80,13 @@ The site is deliberately editorial and refined. Keep it that way.
 
 - Use only the tokens in `style.css` `:root`: cool paper, charcoal ink, oxblood accent, copper. Don't introduce new colors ad hoc.
 - Type: Fraunces (display, italic serif kickers) and Inter (body).
-- Corners: the portrait and video player share `--radius` (10px). Everything else stays square or nearly square.
-- The hero and footer drawings are inline SVG in `index.html` (`.scene`), the same studio by day and after dark. Keep them simple: thin line, solid ink, one spot color. Draw real things from photos (the camera is the actual teleprompter rig in `assets/banner-bg.jpg`), not generic icons. Colors come from the variables on `.scene`, `.scene-night`, and `.scene-night .dog` in `style.css`.
+- Corners: the video player uses `--radius` (10px). Everything else stays square or nearly square.
+- The hero and footer drawings are inline SVG in `index.html` (`.scene`), the same studio by day and after dark. Keep them simple: thin line, solid ink, one spot color. Everything stands on the floor line: each drawing is clipped at `y=0`, and the solid floor line is drawn last, so nothing shows through or below it. Draw real things from photos (the camera is the actual teleprompter rig in `assets/banner-bg.jpg`), not generic icons. Colors come from the variables on `.scene`, `.scene-night`, and `.scene-night .dog` in `style.css`.
+- The About portrait is the real photo in natural color, cut out of its backdrop. The shirt is a rich navy and the hair a faint blue-black; skin, eyes, and teeth keep their natural color. Never tint, relight, or retouch the face. No box, frame, or backdrop, only a faint shadow falling to the right, away from the light. It stands at the left on the section's bottom edge, to balance the hero drawing on the right. Don't put drawings on or around it. The "About" heading is visually hidden.
 - Every line must separate two things. No top border on a list (its heading already starts it), and no border where the background color already changes. The only section divider is between two sections that share a background.
 - Align to shared edges: row text, thumbnails, and headings start on the same left edge, and right-hand labels end on the same right edge.
-- The hero drawing moves a little: the mic sways, the camera tilts, the dog looks up, wags, and blinks. Movements are brief, answer an arrival or a pointer, and are switched off for reduced motion. Don't add constant or looping motion beyond the rare blink and ear flick.
+- The hero's floor line stays plain and full width. A dip in it, cutting it short, and moving the portrait on scroll were all tried to link hero and About, and rejected. The only link is the dog: she looks down toward Guil while the page is scrolled to About.
+- The hero drawing moves a little: the mic sways, the camera tilts, the dog looks up, wags, and blinks. Movements are brief, answer an arrival or a pointer, and are switched off for reduced motion. Don't add constant or looping motion beyond the rare blink and ear flick and her occasional, randomly timed wag.
 - No em dashes in copy.
 - No monospace, code, or terminal motifs. No pulsing or decorative dots. No background grids or line patterns. No generic "AI startup" look (terracotta on cream, mono uppercase eyebrows, cursor glows).
 - No stats that reveal age, such as years of experience.

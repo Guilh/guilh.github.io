@@ -7,6 +7,15 @@ if (nav) {
   update();
 }
 
+// The dog looks up for a moment. If she is already looking down at Guil, she keeps doing that.
+let lookUpTimer;
+const lookUp = (dog) => {
+  if (dog.classList.contains("is-looking-down")) return;
+  dog.classList.add("is-looking-up");
+  clearTimeout(lookUpTimer);
+  lookUpTimer = setTimeout(() => dog.classList.remove("is-looking-up"), 1700);
+};
+
 // Hero drawing: the mic sways and settles, the dog looks up and wags, and the camera tilts to
 // reframe. It plays once when the drawing comes into view, then again when someone points at
 // (or taps) any of them.
@@ -17,12 +26,15 @@ if (scene) {
   const mic = scene.querySelector(".mic");
   const dog = scene.querySelector(".dog");
   const cam = scene.querySelector(".cam");
-  const move = (part) => part.classList.add("is-moving");
+  const move = (part) => {
+    part.classList.add("is-moving");
+    if (part === dog) lookUp(dog);
+  };
 
   [mic, dog, cam].forEach((part) => part.addEventListener("pointerenter", () => move(part)));
   scene.addEventListener("animationend", (e) => {
     if (e.animationName === "mic-sway") mic.classList.remove("is-moving");
-    if (e.animationName === "dog-look") dog.classList.remove("is-moving");
+    if (e.animationName === "dog-wag") dog.classList.remove("is-moving", "is-wagging");
     if (e.animationName === "cam-tilt") cam.classList.remove("is-moving");
   });
 
@@ -33,6 +45,33 @@ if (scene) {
     setTimeout(move, 1300, dog);
     setTimeout(move, 2600, cam);
   }, { threshold: 0.6 }).observe(scene);
+}
+
+// The dog keeps an eye on Guil: she looks down toward the portrait once the page is scrolled to
+// it and lifts her head again on the way back up. Every so often she also wags, at random.
+const heroDog = document.querySelector(".hero .dog");
+
+if (heroDog && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const look = () => {
+    const { top, height } = heroDog.getBoundingClientRect();
+    const place = (top + height / 2) / innerHeight;
+    // Two different thresholds, so she never flickers between poses around one point.
+    if (scrollY > 40 && place < 0.76) heroDog.classList.add("is-looking-down");
+    else if (scrollY <= 10 || place > 0.84) heroDog.classList.remove("is-looking-down");
+  };
+  addEventListener("scroll", look, { passive: true });
+  addEventListener("resize", look);
+  look();
+
+  const random = (min, max) => min + Math.random() * (max - min);
+  const wagLater = () => setTimeout(() => {
+    if (!heroDog.classList.contains("is-moving")) {
+      heroDog.style.setProperty("--wags", Math.round(random(3, 7)));
+      heroDog.classList.add("is-wagging");
+    }
+    wagLater();
+  }, random(4000, 11000));
+  wagLater();
 }
 
 // Courses: reveal the full list from the curated view.
