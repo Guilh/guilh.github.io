@@ -141,8 +141,8 @@ nav[aria-label="Main"].is-scrolled{
    Ink only. The links above already carry the oxblood. */
 .bio .cap{display:flex;gap:min(38px,3.4vw);align-items:baseline;margin:36px 0 0;font-family:var(--serif);line-height:1.1;color:var(--ink);}
 .cap span{white-space:nowrap;}
-.cap b{font-size:22px;font-weight:400;letter-spacing:-0.01em;}
-.cap i{font-size:16px;color:var(--soft);}
+.cap b{font-size:23px;font-weight:400;letter-spacing:-0.01em;}
+.cap i{font-size:16.5px;color:var(--soft);}
 
 /* ── Recent videos ───────────────────────────────────────────── */
 .screen{padding:80px 0;background:var(--paper-2);}
@@ -334,8 +334,8 @@ footer{position:relative;background:var(--espresso);color:var(--paper);overflow:
   .hero .scene,.foot-row .scene{width:540px;}
   .talks > div{grid-template-columns:220px minmax(0,1fr);column-gap:32px;}
   .bio p{font-size:18px;}
-  .cap b{font-size:clamp(18px,2vw,22px);}
-  .cap i{font-size:clamp(14px,1.45vw,16px);}
+  .cap b{font-size:clamp(18.5px,2.05vw,23px);}
+  .cap i{font-size:clamp(14px,1.5vw,16.5px);}
 }
 @media (max-width:900px){
   .wrap{padding:0 32px;}
@@ -348,8 +348,8 @@ footer{position:relative;background:var(--espresso);color:var(--paper);overflow:
   .portrait{order:1;align-self:flex-start;width:min(87%,350px);margin-left:-12px;filter:drop-shadow(16px 9px 22px rgba(34,38,43,0.28));}
   .bio{align-self:stretch;padding:56px 0 32px;}
   .bio .cap{gap:38px;}
-  .cap b{font-size:22px;}
-  .cap i{font-size:16px;}
+  .cap b{font-size:23px;}
+  .cap i{font-size:16.5px;}
   .screen-grid{grid-template-columns:1fr;gap:36px;}
   .talks > div{display:block;}
   .talks > div + div{margin-top:64px;}
@@ -361,7 +361,7 @@ footer{position:relative;background:var(--espresso);color:var(--paper);overflow:
 @media (max-width:600px){
   .bio .cap{gap:min(34px,50vw - 150px);}
   .cap span{display:grid;gap:5px;}   /* label under its figure, so all three still fit one row */
-  .cap i{font-size:14.5px;}
+  .cap i{font-size:15px;}
   /* Two-row nav on phones: keep the frosted layer, but don't pin it and eat the screen. */
   :root{--nav-h:108px;}
   nav[aria-label="Main"]{position:relative;}
