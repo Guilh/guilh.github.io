@@ -124,14 +124,13 @@ nav[aria-label="Main"].is-scrolled{
 .socials svg{width:19px;height:19px;display:block;}
 
 /* ── About: portrait + bio ───────────────────────────────────── */
-/* Natural skin, rich blue shirt, on a transparent ground: no box.
-   It stands on the section's bottom edge at the left, answering the hero drawing on the right.
+/* Guil in natural color, in front of a hazy blue room that fades into the paper: no box.
+   He stands on the section's bottom edge at the left, answering the hero drawing on the right.
    The heading is there for screen readers only. */
 .profile{overflow:hidden;}
-.profile-grid{position:relative;display:grid;grid-template-columns:minmax(0,510fr) minmax(0,588fr);column-gap:46px;padding-top:20px;}
-.portrait{align-self:end;display:block;width:100%;height:auto;margin-left:-3.4%;}   /* the shoulder, not the file, meets the page edge */
-.portrait{filter:drop-shadow(26px 14px 34px rgba(34,38,43,0.28));}   /* faint, and to the right: the photo is lit from the left */
-.bio{align-self:center;padding:36px 0 57px;}
+.profile-grid{position:relative;display:grid;grid-template-columns:minmax(0,510fr) minmax(0,588fr);column-gap:46px;padding-top:5px;}
+.portrait{align-self:end;display:block;width:163.7%;max-width:none;height:auto;margin:0 0 -8% -51.6%;}   /* wider than its column: the haze spills left and ends before the bio, and the section's edge crops him just below the cuffs */
+.bio{align-self:center;padding:50px 0 57px;}
 .bio p{margin:0 0 20px;font-size:20px;line-height:1.62;color:var(--ink);text-wrap:pretty;}
 .bio p + p{color:var(--soft);}
 .bio a{color:var(--accent);border-bottom:1px solid rgba(116,41,28,0.4);transition:.2s;}
@@ -333,6 +332,7 @@ footer{position:relative;background:var(--espresso);color:var(--paper);overflow:
 @media (max-width:1100px){
   .hero .scene,.foot-row .scene{width:540px;}
   .talks > div{grid-template-columns:220px minmax(0,1fr);column-gap:32px;}
+  .portrait{width:725px;margin-left:calc(100% - 674px);margin-bottom:0;}   /* the bio runs taller here, so he holds his size */
   .bio p{font-size:18px;}
   .cap b{font-size:clamp(18.5px,2.05vw,23px);}
   .cap i{font-size:clamp(14px,1.5vw,16.5px);}
@@ -345,7 +345,7 @@ footer{position:relative;background:var(--espresso);color:var(--paper);overflow:
   .screen,section.blk{padding:56px 0;}
   /* About: the words first, then the portrait on the section's bottom edge */
   .profile-grid{display:flex;flex-direction:column;padding-top:0;}
-  .portrait{order:1;align-self:flex-start;width:min(87%,350px);margin-left:-12px;filter:drop-shadow(16px 9px 22px rgba(34,38,43,0.28));}
+  .portrait{order:1;align-self:flex-start;width:690px;margin:0 0 -22px -59px;}
   .bio{align-self:stretch;padding:56px 0 32px;}
   .bio .cap{gap:38px;}
   .cap b{font-size:23px;}
@@ -359,6 +359,7 @@ footer{position:relative;background:var(--espresso);color:var(--paper);overflow:
   .foot-row{margin-top:300px;}
 }
 @media (max-width:600px){
+  .portrait{width:575px;margin:0 0 -18px calc(50vw - 360px);}   /* the room runs off both sides; he stays whole */
   .bio .cap{gap:min(34px,50vw - 150px);}
   .cap span{display:grid;gap:5px;}   /* label under its figure, so all three still fit one row */
   .cap i{font-size:15px;}
