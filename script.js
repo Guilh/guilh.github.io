@@ -74,6 +74,75 @@ if (heroDog && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   wagLater();
 }
 
+// Footer drawing: the lamp follows the mouse up and down while it is over the words, then eases
+// back to the desk. When the light returns to the sleeping dog, she wakes for a moment.
+const night = document.querySelector(".scene-night");
+
+if (night && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const footer = night.closest("footer");
+  const dog = night.querySelector(".dog");
+  const lamp = night.querySelector(".lamp-head");
+  const light = footer.querySelector(".lamplight i");
+  const kicker = footer.querySelector(".foot-kicker");
+  const heading = footer.querySelector(".foot-big");
+  const text = footer.querySelector(".foot-p");
+  const button = footer.querySelector(".foot-email");
+  const words = document.createRange();
+  words.selectNodeContents(heading);
+
+  const highest = 50;   // degrees: the light reaches the heading
+  let target = 0, tilt = 0, speed = 0, last = 0, running = false;
+  let lit = true, sleepTimer;
+
+  const wake = () => {
+    dog.classList.add("is-awake");
+    clearTimeout(sleepTimer);
+    sleepTimer = setTimeout(() => dog.classList.remove("is-awake"), 5200);
+  };
+
+  // A spring with no bounce: it starts and stops gently, at the same pace on any screen.
+  const step = (now) => {
+    // Small, even steps, so a slow computer shows fewer frames but the lamp is never late.
+    for (let left = Math.min((now - last) / 1000, 0.5); left > 0; left -= 1 / 120) {
+      const dt = Math.min(left, 1 / 120);
+      speed += (13 * (target - tilt) - 7.3 * speed) * dt;
+      tilt += speed * dt;
+    }
+    last = now;
+    running = Math.abs(target - tilt) > 0.02 || Math.abs(speed) > 0.02;
+    if (!running) { tilt = target; speed = 0; }
+    lamp.style.transform = `rotate(${tilt.toFixed(3)}deg)`;
+    light.style.transform = `rotate(${(tilt - 46).toFixed(3)}deg)`;   // at rest it points down at the desk
+
+    // Two different angles, so she never flickers between awake and asleep around one point.
+    if (tilt > 38) lit = false;
+    else if (!lit && tilt < 31) { lit = true; wake(); }
+    if (running) requestAnimationFrame(step);
+  };
+  const aim = (angle) => {
+    target = angle;
+    if (running) return;
+    running = true;
+    last = performance.now();
+    requestAnimationFrame(step);
+  };
+
+  footer.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch") return;
+    const top = heading.getBoundingClientRect();
+    const end = button.getBoundingClientRect();
+    // On narrow windows the paragraph is wider than the heading.
+    const right = Math.max(words.getBoundingClientRect().right, text.getBoundingClientRect().right);
+    const over = e.clientY > kicker.getBoundingClientRect().top - 40 && e.clientY < end.bottom + 40
+      && e.clientX < right + 40;
+    // The heading's middle is the highest point; the button's middle is the lamp at rest.
+    const from = end.top + end.height / 2;
+    const to = top.top + top.height / 2;
+    aim(over ? highest * Math.min(1, Math.max(0, (from - e.clientY) / (from - to))) : 0);
+  });
+  footer.addEventListener("pointerleave", () => aim(0));
+}
+
 // Courses: reveal the full list from the curated view.
 const toggle = document.querySelector(".courses-toggle");
 const extra = document.getElementById("courses-extra");

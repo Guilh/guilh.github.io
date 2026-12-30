@@ -274,7 +274,6 @@ section.blk + section.blk{border-top:1px solid var(--line);}   /* only where two
 .s-c{stroke-width:1.6;}
 .s-mi{stroke:var(--face);stroke-width:1.2;}                    /* light line on a solid */
 .s-z{fill:var(--spot);}                                        /* lit windows */
-.s-beam{fill:var(--spot);opacity:.1;}                          /* lamplight */
 /* The Australian Shepherd: --coat sets the coat color */
 .s-w{fill:var(--face);}
 .s-p{fill:var(--copper);}
@@ -309,6 +308,40 @@ section.blk + section.blk{border-top:1px solid var(--line);}   /* only where two
   .hero .dog-eye{animation:dog-blink 6.5s linear infinite;}
   .hero .dog-ear{animation:dog-ear 17s ease-in-out 5s infinite;}
 }
+/* Small movements in the footer. script.js turns the lamp and its light with the mouse, and wakes
+   the dog (.is-awake) when the light comes back to her. Without it, the drawing keeps this pose. */
+.lamp-head{transform-origin:706px -306px;}   /* the top of the stand */
+/* The light is its own layer over the drawing, so it turns smoothly: flat with crisp edges, like
+   the rest of the drawing, and fading out only at its far end. The outer box cuts it off at the
+   floor; the middle one matches the drawing, so the percentages below are places in it. The light's
+   center line runs through the top of the stand, and it turns around that same point, so it always
+   lines up with the lamp. */
+.lamplight{position:absolute;left:-50vw;right:-50vw;bottom:calc(100% + var(--scene-w) * 2 / 740);height:1200px;overflow:hidden;pointer-events:none;}
+.lamplight div{position:absolute;right:50vw;bottom:0;width:var(--scene-w);aspect-ratio:740/372;}
+.lamplight i{
+  position:absolute;right:2.823%;top:17.742%;width:190%;aspect-ratio:1/1;margin-top:-95%;
+  background:rgba(229,154,92,.1);
+  clip-path:polygon(93.805% 47.745%,0 13.616%,0 86.383%,93.807% 52.252%);   /* from the lens, spreading 20 degrees each way */
+  --fade:radial-gradient(circle farthest-side at 100% 50%,#000 42%,rgba(0,0,0,.86) 52%,rgba(0,0,0,.6) 64%,rgba(0,0,0,.32) 76%,rgba(0,0,0,.12) 88%,transparent 100%);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .8 0 0 0 .5'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");   /* very fine grain, so the fade never shows rings */
+  --flat:radial-gradient(circle farthest-side at 100% 50%,#000 40%,transparent 62%);   /* no grain in the flat part */
+  -webkit-mask-image:var(--fade),var(--flat),var(--grain);mask-image:var(--fade),var(--flat),var(--grain);
+  -webkit-mask-composite:source-in,source-over;mask-composite:intersect,add;
+  transform-origin:99.068% 50%;transform:rotate(-46deg);will-change:transform;
+}
+.scene-night .dog-tail{transform-origin:372px 0;}
+.scene-night .dog-head{transform-origin:314px -30px;transition:transform 1.3s cubic-bezier(.45,.05,.25,1);}
+.scene-night .dog-ear{transition:transform .5s ease;}
+.scene-night .dog-eye{transform:scaleY(0);transition:transform .35s ease .7s;}
+.scene-night .dog-lid{transition:opacity .2s ease .9s;}
+/* Awake: one eye opens, and her head follows. Asleep again: the head goes down first. */
+.is-awake .dog-head{transform:translate(4px,-15px) rotate(13deg);transition-delay:.3s;}
+.is-awake .dog-ear{transform:rotate(-7deg);transition-delay:.9s;}
+.is-awake .dog-eye{transform:none;transition-delay:.1s;}
+.is-awake .dog-lid{opacity:0;transition-delay:.1s;}
+@media (prefers-reduced-motion:no-preference){
+  .is-awake .dog-tail{animation:dog-wag .34s ease-in-out 1.7s 4;}
+}
 @keyframes mic-sway{12%{transform:rotate(6deg);}30%{transform:rotate(-4.4deg);}48%{transform:rotate(3deg);}66%{transform:rotate(-1.7deg);}84%{transform:rotate(.7deg);}}
 @keyframes cam-tilt{25%,40%{transform:rotate(-7deg);}70%,80%{transform:rotate(5deg);}}
 @keyframes dog-wag{50%{transform:rotate(-17deg);}}   /* lifts only, so it never dips below the floor */
@@ -318,6 +351,7 @@ section.blk + section.blk{border-top:1px solid var(--line);}   /* only where two
 /* ── Footer ──────────────────────────────────────────────────── */
 footer{position:relative;background:var(--espresso);color:var(--paper);overflow:hidden;}
 .foot-in{padding-top:88px;padding-bottom:56px;}
+.foot-in > :not(.foot-row){position:relative;z-index:1;}   /* the lamplight passes behind the words */
 .foot-kicker{font-family:var(--serif);font-style:italic;font-size:20px;color:#DE9A69;margin:0 0 18px;}
 .foot-big{
   font-family:var(--serif);font-weight:500;font-size:clamp(46px,6vw,86px);line-height:1.01;
@@ -332,9 +366,9 @@ footer{position:relative;background:var(--espresso);color:var(--paper);overflow:
 .foot-email:hover{background:#fff;transform:translateY(-2px);}
 .foot-row{
   display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;
-  position:relative;margin-top:56px;padding-top:28px;
+  position:relative;margin-top:56px;padding-top:28px;--scene-w:622px;
 }
-.foot-row .scene{position:absolute;right:0;bottom:100%;width:622px;}
+.foot-row .scene{position:absolute;right:0;bottom:100%;width:var(--scene-w);}
 .foot-links{display:flex;align-items:center;gap:22px;}
 .foot-links a{color:rgba(238,240,239,0.72);display:inline-flex;transition:color .2s;}
 .foot-links a:hover{color:var(--paper);}
@@ -346,7 +380,8 @@ footer{position:relative;background:var(--espresso);color:var(--paper);overflow:
   .writing-photo{left:auto;right:-150px;width:900px;}
 }
 @media (max-width:1100px){
-  .hero .scene,.foot-row .scene{width:540px;}
+  .hero .scene{width:540px;}
+  .foot-row{--scene-w:540px;}
   #speaking .list{column-gap:40px;}
   #speaking .list .t,#writing .list .t{font-size:17.5px;}
   #speaking .list .m,#writing .list .m{font-size:13.5px;}
@@ -370,7 +405,8 @@ footer{position:relative;background:var(--espresso);color:var(--paper);overflow:
   .wrap{padding:0 32px;}
   .hero-in{padding-top:calc(var(--nav-h) + 48px);padding-bottom:290px;}
   .hero .scene{right:32px;}
-  .hero .scene,.foot-row .scene{width:500px;}
+  .hero .scene{width:500px;}
+  .foot-row{--scene-w:500px;}
   .screen,section.blk{padding:56px 0;}
   /* About: the words first, then the portrait on the section's bottom edge */
   .profile-grid{display:flex;flex-direction:column;padding-top:0;}

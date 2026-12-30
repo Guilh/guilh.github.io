@@ -16,7 +16,7 @@ Personal site for Guil Hernandez, served at https://guilhernandez.com by GitHub 
 | --- | --- |
 | `index.html` | All page content. Content lives in HTML for SEO; nothing is rendered by JS. |
 | `style.css` | Design system. Tokens live in `:root`. |
-| `script.js` | Frosted nav on scroll, the hero drawing's small movements, the "View all courses" toggle, and the Recent videos player. |
+| `script.js` | Frosted nav on scroll, the hero and footer drawings' small movements, the "View all courses" toggle, and the Recent videos player. |
 | `assets/` | `guil-about.webp` (About photo: Guil in front of a hazy blue room that fades to transparent), `guil-desk.webp` (Writing photo: Guil at his desk mic, same treatment), `guil-portrait.webp` (the earlier About headshot; no longer used on the page), `guil.jpg` (headshot photo, used by the JSON-LD), `banner-bg.jpg` (studio photo; no longer used on the page). |
 | `og-image.jpg` | 1200×630 link-preview image (portrait, name, headline, learner count, the dog). |
 | `192.png`, `512.png`, `manifest.webmanifest` | Icons and web manifest. |
@@ -90,6 +90,7 @@ The site is deliberately editorial and refined. Keep it that way.
 - Align to shared edges: row text, thumbnails, and headings start on the same left edge, and right-hand labels end on the same right edge.
 - The hero's floor line stays plain and full width. A dip in it, cutting it short, and moving the portrait on scroll were all tried to link hero and About, and rejected. The only link is the dog: she looks down toward Guil while the page is scrolled to About.
 - The hero drawing moves a little: the mic sways, the camera tilts, the dog looks up, wags, and blinks. Movements are brief, answer an arrival or a pointer, and are switched off for reduced motion. Don't add constant or looping motion beyond the rare blink and ear flick and her occasional, randomly timed wag.
+- The footer lamp follows the mouse up and down while it is over the words (it glides, never jerks), then returns to the desk. Its light (`.lamplight`) is a separate layer: flat with crisp edges, like the drawing, and fading out only at its far end. A soft, glowing beam was tried and rejected as out of style. The sleeping dog wakes for about five seconds when the light comes back to her. Neither happens on touch screens or with reduced motion on.
 - No em dashes in copy.
 - No monospace, code, or terminal motifs. No pulsing or decorative dots. No background grids or line patterns. No generic "AI startup" look (terracotta on cream, mono uppercase eyebrows, cursor glows).
 - No stats that reveal age, such as years of experience.
