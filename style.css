@@ -2,7 +2,7 @@
    Guil Hernandez · guilhernandez.com
    Editorial design system
    Palette: cool paper · charcoal ink · oxblood accent · copper
-   Type: Fraunces (display) · Inter (body)
+   Type: Fraunces (display) · Hanken Grotesk (body)
    ──────────────────────────────────────────────────────────────── */
 
 :root{
@@ -17,7 +17,7 @@
   --ochre:#C77A45;      /* copper complement */
   --espresso:#1C1F23;   /* footer base */
   --serif:'Fraunces',Georgia,serif;
-  --sans:'Inter',system-ui,sans-serif;
+  --sans:'Hanken Grotesk',system-ui,sans-serif;
   --radius:10px;        /* video player */
   --nav-h:84px;
 }
@@ -106,6 +106,15 @@ nav[aria-label="Main"].is-scrolled{
    redrawn as an upturned tail. Inline SVG sized in em, so it scales with the headline.
    .nw keeps it on the same line as "create" (inline-block, or phones overflow with text-wrap:balance); .vh keeps a real "&" for screen readers and copy. */
 .hero h1 .nw{display:inline-block;white-space:nowrap;}
+/* Two even lines. The second is a touch larger, which moves the "h" of "with" out from under the
+   tail of the "p" above it, and lets the period hang just past the first line's edge. */
+@media (min-width:601px){
+  .hero h1{line-height:1.05;margin-bottom:32px;max-width:none;}
+  .hero h1 .l1,.hero h1 .l2{display:block;white-space:nowrap;}
+  .hero h1 .l1{letter-spacing:-0.031em;}
+  .hero h1 .l2{font-size:1.03em;}
+  .hero h1 .tail{letter-spacing:-0.024em;word-spacing:.012em;white-space:pre;}
+}
 .hero h1 .amp{color:var(--accent);}
 .amp-glyph{
   display:inline-block;width:1.1147em;height:0.8844em;vertical-align:-0.0264em;
@@ -115,7 +124,14 @@ nav[aria-label="Main"].is-scrolled{
   position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
   clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;
 }
-.standfirst{font-size:20px;line-height:1.62;color:var(--soft);max-width:46ch;margin:0 0 42px;}
+.standfirst{font-size:20px;line-height:1.62;color:var(--soft);max-width:600px;margin:0 0 42px;}
+/* On desktop the whole studio, floor line included, fits a laptop window (about 780px tall). */
+@media (min-width:1101px){
+  .standfirst{font-size:21px;line-height:1.55;letter-spacing:-.005em;max-width:660px;}   /* same setting as the bio below it */
+  .hero-in{padding-top:calc(var(--nav-h) + 48px);padding-bottom:148px;}
+  .hero .scene{width:min(630px,56vw - 44px);}
+  .hero-kicker{margin-bottom:22px;}
+}
 .hero-cta{display:flex;align-items:center;gap:24px;flex-wrap:wrap;}
 .hero-cta .rule{width:1px;height:22px;background:var(--line);flex:0 0 auto;}
 .socials{display:flex;align-items:center;gap:20px;}
@@ -129,19 +145,22 @@ nav[aria-label="Main"].is-scrolled{
    The heading is there for screen readers only. */
 .profile{overflow:hidden;}
 .profile-grid{position:relative;display:grid;grid-template-columns:minmax(0,510fr) minmax(0,588fr);column-gap:46px;padding-top:5px;}
-.portrait{align-self:end;display:block;width:163.7%;max-width:none;height:auto;margin:0 0 -8% -51.6%;}   /* wider than its column: the haze spills left and ends before the bio, and the section's edge crops him just below the cuffs */
-.bio{align-self:center;padding:50px 0 57px;}
-.bio p{margin:0 0 20px;font-size:20px;line-height:1.62;color:var(--ink);text-wrap:pretty;}
+.portrait{align-self:end;display:block;width:163.7%;max-width:none;height:auto;margin:0 0 -8% -56.3%;}   /* wider than its column: the haze spills left and ends before the bio, and the section's edge crops him just below the cuffs */
+.bio{align-self:center;padding:64px 0 70px;}
+.bio p{margin:0 0 20px;font-size:21px;line-height:1.55;letter-spacing:-.005em;color:var(--ink);text-wrap:pretty;}
 .bio p + p{color:var(--soft);}
-.bio a{color:var(--accent);border-bottom:1px solid rgba(116,41,28,0.4);transition:.2s;}
-.bio a:hover{background:var(--accent);color:var(--paper);border-color:var(--accent);}
+/* Small laptop windows: keep the bio to the same number of lines, so no gap opens above the photo */
+@media (min-width:1101px) and (max-width:1219px){.standfirst,.bio p:not(.cap){font-size:19px;}}
+@media (min-width:1101px) and (max-width:1150px){.bio{padding:54px 0 60px;}}
+.bio a{color:var(--accent);text-decoration:underline 1px rgba(116,41,28,0.4);text-underline-offset:6px;text-decoration-skip-ink:none;transition:.2s;}
+.bio a:hover{background:var(--accent);color:var(--paper);text-decoration-color:var(--accent);}
 .bio .nb{white-space:nowrap;}
 /* The figures close the bio: one serif line, set off by space alone.
    Ink only. The links above already carry the oxblood. */
 .bio .cap{display:flex;gap:min(38px,3.4vw);align-items:baseline;margin:36px 0 0;font-family:var(--serif);line-height:1.1;color:var(--ink);}
 .cap span{white-space:nowrap;}
 .cap b{font-size:23px;font-weight:400;letter-spacing:-0.01em;}
-.cap i{font-size:16.5px;color:var(--soft);}
+.cap i{letter-spacing:0;font-size:16.5px;color:var(--soft);}
 
 /* ── Recent videos ───────────────────────────────────────────── */
 .screen{padding:80px 0;background:var(--paper-2);}
@@ -172,6 +191,8 @@ nav[aria-label="Main"].is-scrolled{
 .featured{margin-right:9px;font-family:var(--serif);font-style:italic;font-size:16px;color:var(--accent);}
 .featured[hidden]{display:none;}
 .player-title{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.3vw,30px);line-height:1.15;letter-spacing:-0.015em;text-wrap:balance;}
+/* The featured title breaks after "with" on wide screens. Tied to that video, so other titles keep balancing. */
+@media (min-width:1280px){.player-frame[data-video="lCmf_qrGfGA"] + .player-cap .player-title{text-wrap:wrap;max-width:15em;}}
 .player-yt{justify-self:start;margin-top:8px;font-size:14.5px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .2s,border-color .2s;}
 .player-yt:hover{color:var(--accent);border-color:var(--accent);}
 
@@ -388,12 +409,13 @@ footer{position:relative;background:var(--espresso);color:var(--paper);overflow:
   #speaking .list .m,#podcasts .list .m{font-size:13.5px;}
   .podcasts .wrap{min-height:520px;}
   .podcasts-photo{left:444px;width:min(820px,(100vw - 452px) * 1.45);}
-  .portrait{width:725px;margin-left:calc(100% - 674px);margin-bottom:0;}   /* the bio runs taller here, so he holds his size */
-  .bio p{font-size:18px;}
+  .portrait{width:725px;margin-left:calc(100% - 690px);margin-bottom:0;}   /* the bio runs taller here, so he holds his size */
+  .standfirst,.bio p:not(.cap){font-size:19px;line-height:1.55;letter-spacing:-.005em;}   /* one setting for both, as on desktop */
   .cap b{font-size:clamp(18.5px,2.05vw,23px);}
   .cap i{font-size:clamp(14px,1.5vw,16.5px);}
 }
 @media (max-width:1000px){
+  .standfirst,.bio p:not(.cap){font-size:18px;}   /* narrowest two-column layout */
   #speaking .list{columns:1;}
   #speaking .list .t,#podcasts .list .t{font-size:20px;}
   #speaking .list .m,#podcasts .list .m{font-size:14px;}
@@ -404,9 +426,9 @@ footer{position:relative;background:var(--espresso);color:var(--paper);overflow:
 }
 @media (max-width:900px){
   .wrap{padding:0 32px;}
-  .hero-in{padding-top:calc(var(--nav-h) + 48px);padding-bottom:290px;}
-  .hero .scene{right:32px;}
-  .hero .scene{width:500px;}
+  .standfirst,.bio p:not(.cap){font-size:19px;}
+  .hero-in{padding-top:calc(var(--nav-h) + 48px);padding-bottom:318px;}
+  .hero .scene{right:46px;width:min(590px,100vw - 92px);}
   .foot-row{--scene-w:500px;}
   .screen,section.blk{padding:56px 0;}
   /* About: the words first, then the portrait on the section's bottom edge */
@@ -421,6 +443,11 @@ footer{position:relative;background:var(--espresso);color:var(--paper);overflow:
   .foot-row{margin-top:300px;}
 }
 @media (max-width:600px){
+  .standfirst{text-wrap:balance;}   /* no word left alone on the last line */
+  .standfirst br{display:none;}
+  .hero-in{padding-top:calc(var(--nav-h) + 34px);padding-bottom:268px;}
+  .hero .scene{right:32px;width:500px;}
+  .hero-kicker{margin-bottom:22px;}
   .portrait{width:575px;margin:0 0 -18px calc(50vw - 360px);}   /* the room runs off both sides; he stays whole */
   .bio .cap{gap:min(34px,50vw - 150px);}
   .cap span{display:grid;gap:5px;}   /* label under its figure, so all three still fit one row */
