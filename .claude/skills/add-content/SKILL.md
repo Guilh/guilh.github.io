@@ -12,8 +12,8 @@ Read `AGENTS.md` first. It defines the markup, list rules, and copy rules this s
 You need a URL, a title, a platform or venue, and a section:
 
 - **Courses** (`#courses`): courses, tutorials, video series.
-- **Speaking** (`#speaking`): conference talks, podcasts, panels, webinars.
-- **Writing** (`#writing`): articles, livestreams, standalone videos.
+- **Speaking & writing** (`#speaking`): conference talks, panels, webinars, short presenter videos such as Token Talk, and articles (articles go at the end of the list).
+- **Podcasts** (`#podcasts`): podcast interviews and livestreams.
 - **Recent videos** (`#videos`): YouTube videos for the player. Only when asked to add or feature a video there.
 
 Fetch the URL to confirm it resolves and to get the real title. Shorten long titles the way the existing entries do. If the section is unclear, ask.

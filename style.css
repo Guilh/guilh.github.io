@@ -236,20 +236,20 @@ section.blk + section.blk{border-top:1px solid var(--line);}   /* only where two
 #speaking .list{columns:2;column-gap:64px;clip-path:inset(2px -16px 0);}
 #speaking .list:has(:focus-visible){clip-path:none;}   /* keep the whole focus ring */
 #speaking .list a{padding:13px 0;break-inside:avoid;border-top:1px solid var(--line);border-bottom:0;}
-#speaking .list .t,#writing .list .t{font-size:20px;line-height:1.35;}
-#speaking .list .m,#writing .list .m{font-size:14px;line-height:1.35;}
+#speaking .list .t,#podcasts .list .t{font-size:20px;line-height:1.35;}
+#speaking .list .m,#podcasts .list .m{font-size:14px;line-height:1.35;}
 
-/* Writing: words left, photo right, the mirror of About. Same treatment too: Guil and his real room share
+/* Podcasts: words left, photo right, the mirror of About. Same treatment too: Guil and his real room share
    one blue grade, the room fades into the band, and he stands on the section's bottom edge. */
-.writing{overflow:hidden;background:var(--paper-2);}
-.writing .wrap{position:relative;display:flex;align-items:center;min-height:580px;}
-.writing-text{position:relative;z-index:1;padding:66px 0;}
-.writing .list{margin-top:26px;}
-.writing .list a{display:block;padding:8px 0;border:0;line-height:1.35;}
-.writing .list a:hover{background:none;box-shadow:none;}
-.writing .list .t{margin-right:calc(8px + 0.24em);}
-.writing .list .m{display:inline-block;text-align:left;}
-.writing-photo{position:absolute;bottom:0;left:486px;width:984px;max-width:none;height:auto;display:block;}   /* the mic arm runs off the right of the page */
+.podcasts{overflow:hidden;background:var(--paper-2);}
+.podcasts .wrap{position:relative;display:flex;align-items:center;min-height:580px;}
+.podcasts-text{position:relative;z-index:1;padding:66px 0;}
+.podcasts .list{margin-top:26px;}
+.podcasts .list a{display:block;padding:8px 0;border:0;line-height:1.35;}
+.podcasts .list a:hover{background:none;box-shadow:none;}
+.podcasts .list .t{margin-right:calc(8px + 0.24em);}
+.podcasts .list .m{display:inline-block;text-align:left;}
+.podcasts-photo{position:absolute;bottom:0;left:486px;width:984px;max-width:none;height:auto;display:block;}   /* the mic arm runs off the right of the page */
 
 /* ── The drawn studio (hero and footer) ──────────────────────── */
 /* Three ingredients only: thin line, solid ink, one spot color. Each shape's class says which.
@@ -377,16 +377,17 @@ footer{position:relative;background:var(--espresso);color:var(--paper);overflow:
 
 /* ── Responsive ──────────────────────────────────────────────── */
 @media (max-width:1240px){
-  .writing-photo{left:auto;right:-150px;width:900px;}
+  /* The photo starts where the list ends, and shrinks so his hands stay on the page. */
+  .podcasts-photo{width:min(984px,(100vw - 494px) * 1.45);}
+  #speaking .list{column-gap:40px;}
 }
 @media (max-width:1100px){
   .hero .scene{width:540px;}
   .foot-row{--scene-w:540px;}
-  #speaking .list{column-gap:40px;}
-  #speaking .list .t,#writing .list .t{font-size:17.5px;}
-  #speaking .list .m,#writing .list .m{font-size:13.5px;}
-  .writing .wrap{min-height:520px;}
-  .writing-photo{right:-198px;width:820px;}
+  #speaking .list .t,#podcasts .list .t{font-size:17.5px;}
+  #speaking .list .m,#podcasts .list .m{font-size:13.5px;}
+  .podcasts .wrap{min-height:520px;}
+  .podcasts-photo{left:444px;width:min(820px,(100vw - 452px) * 1.45);}
   .portrait{width:725px;margin-left:calc(100% - 674px);margin-bottom:0;}   /* the bio runs taller here, so he holds his size */
   .bio p{font-size:18px;}
   .cap b{font-size:clamp(18.5px,2.05vw,23px);}
@@ -394,12 +395,12 @@ footer{position:relative;background:var(--espresso);color:var(--paper);overflow:
 }
 @media (max-width:1000px){
   #speaking .list{columns:1;}
-  #speaking .list .t,#writing .list .t{font-size:20px;}
-  #speaking .list .m,#writing .list .m{font-size:14px;}
-  /* Writing: the words first, then the photo on the section's bottom edge */
-  .writing .wrap{display:block;min-height:0;}
-  .writing-text{padding:56px 0 24px;}
-  .writing-photo{position:relative;left:50%;right:auto;translate:-50% 0;width:820px;margin-left:-12px;}
+  #speaking .list .t,#podcasts .list .t{font-size:20px;}
+  #speaking .list .m,#podcasts .list .m{font-size:14px;}
+  /* Podcasts: the words first, then the photo on the section's bottom edge */
+  .podcasts .wrap{display:block;min-height:0;}
+  .podcasts-text{padding:56px 0 24px;}
+  .podcasts-photo{position:relative;left:50%;right:auto;translate:-50% 0;width:820px;margin-left:-12px;}
 }
 @media (max-width:900px){
   .wrap{padding:0 32px;}
@@ -428,14 +429,14 @@ footer{position:relative;background:var(--espresso);color:var(--paper);overflow:
   :root{--nav-h:108px;}
   nav[aria-label="Main"]{position:relative;}
   .nav-in{flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;}
-  .nav-links{gap:24px;font-size:15px;}
+  .nav-links{gap:21px;font-size:15px;}
   section[id],footer[id]{scroll-margin-top:16px;}
   .list a{grid-template-columns:minmax(0,1fr);gap:4px;padding-top:22px;padding-bottom:22px;}
   .list .m{text-align:left;}
   #speaking .list a{gap:2px;}
-  .writing .list .t{margin-right:0;}
-  .writing .list .m{display:block;margin-top:2px;}
-  .writing-photo{width:640px;margin-left:-10px;}
+  .podcasts .list .t{margin-right:0;}
+  .podcasts .list .m{display:block;margin-top:2px;}
+  .podcasts-photo{width:640px;margin-left:-10px;}
   .player-play{width:62px;height:62px;}
   .player-play svg{width:20px;height:20px;}
   .q{grid-template-columns:112px minmax(0,1fr);gap:14px;}

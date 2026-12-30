@@ -4,7 +4,7 @@
 
 I'm Guil, a developer and educator working in agentic AI, developer marketing, and go-to-market. I create webinars, livestreams, demos, and courses that show developers what they can build with a product.
 
-I've worked at [Shopify](https://www.shopify.com/), led the software curriculum and instructor team at [Treehouse](https://teamtreehouse.com/), and led curriculum for [Podium's first AI-native web development program](https://www.podium.fas.harvard.edu/coding-for-web). I've also built courses for [Scrimba](https://scrimba.com/), [LinkedIn Learning](https://www.linkedin.com/learning/instructors/guil-hernandez), and many others.
+I've worked at [Shopify](https://www.shopify.com/), led the software curriculum and instructor team at [Treehouse](https://teamtreehouse.com/), and led curriculum for [Podium's first AI-native web development program](https://www.careeraccelerator.global.utexas.edu/building-with-ai). I've also built courses for [Scrimba](https://scrimba.com/), [LinkedIn Learning](https://www.linkedin.com/learning/instructors/guil-hernandez), and many others.
 
 550,000+ learners · 150+ courses · 7+ platforms
 
@@ -30,27 +30,29 @@ Open to collaborations on developer marketing and education, from launch videos,
 - [Build Your First AI Agent in 90 Minutes](https://www.youtube.com/watch?v=i_gtfrxNHgE): Mastra, April 2026, 14:57
 - [What Is RAG, and How to Make AI Work for You](https://www.youtube.com/watch?v=wS9Pq2zss68): Scrimba, December 2023, 26:24
 
-## Speaking
+## Speaking & writing
 
+- [Control Agentic DevOps Costs](https://www.youtube.com/watch?v=x9bJ6J-ogew): GitHub + Andela
+- [Token Talk: Proving Copilot's ROI](https://www.youtube.com/watch?v=iUjgxNjkioE): Andela
 - [Optimize GitHub Copilot Token Costs](https://www.youtube.com/watch?v=kLTK3WMTVJI&t=309s): GitHub + Andela
-- [Be a Librarian vs. a Code Encyclopedia](https://scrimba.com/podcast/be-a-librarian-not-an-encyclopedia-of-code-how-to-learn-and-teach-better-with-guil-hernandez): Scrimba
-- [How to Make AI Work for You](https://youtu.be/wS9Pq2zss68): Podcast
-- [Tackling Imposter Syndrome](https://podcasts.apple.com/ca/podcast/week-9-day-46-100-tackling-imposter-syndrome-guil-hernandez/id1506070060?i=1000476408134): 100DaysOfCode
-- [CSSconf EU](https://www.youtube.com/watch?v=UMwunYQGvhs): Berlin
-- [Thunder Nerds Podcast](https://www.thundernerds.io/2019/04/guil-hernandez-front-end-design-conference-2019/): 2019
-- [Front-End Design Conference](http://frontenddesignconference.com/speakers.php): St. Petersburg, FL
 - [Treehouse Festival, Emcee](https://teamtreehouse.com/library/treehouse-festival-june-2021): 2021
+- [Navigating Remote Learning](https://youtu.be/lNgtLwescaY): Onramp panel
 - [Treehouse Festival](https://www.youtube.com/watch?v=WvAz833OkFg): 2020
-
-## Writing
-
-- [Agents Hour Podcast](https://youtu.be/i_gtfrxNHgE?si=xfi5X420HpVo_cBO): Livestream
-- [Scrimba's New AI Engineer Path: AMA](https://www.youtube.com/live/5nisJWiG6vs): Livestream
-- [How to Learn Web Development](https://youtu.be/negHxxfwAmc): Video
+- [Front-End Design Conference](https://frontenddesignconference.com/): St. Petersburg, FL
+- [CSSconf EU](https://www.youtube.com/watch?v=UMwunYQGvhs): Berlin
 - [The Importance of Code Reviews](https://scrimba.com/articles/the-importance-of-code-reviews/): Article
+- [Treehouse Blog](https://blog.teamtreehouse.com/author/guillermohernandez): Articles
+
+## Podcasts
+
+- [Agents Hour Podcast](https://mastra.ai/podcasts/build-your-first-ai-agent-in-90-minutes): Mastra
+- [How to Make AI Work for You](https://youtu.be/wS9Pq2zss68): Scrimba
+- [Scrimba's New AI Engineer Path: AMA](https://www.youtube.com/live/5nisJWiG6vs): Livestream
+- [How to Learn Web Development](https://youtu.be/negHxxfwAmc): Livestream
+- [Be a Librarian vs. a Code Encyclopedia](https://podcast.scrimba.com/68): Scrimba
 - [Treehouse Coding Livestreams](https://youtube.com/playlist?list=PLuC2HflhhpLHMBPwoNhilQaBlaZpzo5_I): Playlist
-- [Panel Discussion: Onramp](https://youtu.be/lNgtLwescaY): Video
-- [Treehouse Blog Articles](https://blog.teamtreehouse.com/author/guillermohernandez): Archive
+- [Tackling Imposter Syndrome](https://podcasts.apple.com/ca/podcast/week-9-day-46-100-tackling-imposter-syndrome-guil-hernandez/id1506070060?i=1000476408134): 100DaysOfCode
+- [Thunder Nerds Podcast](https://www.thundernerds.io/2019/04/guil-hernandez-front-end-design-conference-2019/): 2019
 
 ## Contact
 

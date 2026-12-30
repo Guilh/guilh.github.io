@@ -17,7 +17,7 @@ Personal site for Guil Hernandez, served at https://guilhernandez.com by GitHub 
 | `index.html` | All page content. Content lives in HTML for SEO; nothing is rendered by JS. |
 | `style.css` | Design system. Tokens live in `:root`. |
 | `script.js` | Frosted nav on scroll, the hero and footer drawings' small movements, the "View all courses" toggle, and the Recent videos player. |
-| `assets/` | `guil-about.webp` (About photo: Guil in front of a hazy blue room that fades to transparent), `guil-desk.webp` (Writing photo: Guil at his desk mic, same treatment), `guil-portrait.webp` (the earlier About headshot; no longer used on the page), `guil.jpg` (headshot photo, used by the JSON-LD), `banner-bg.jpg` (studio photo; no longer used on the page). |
+| `assets/` | `guil-about.webp` (About photo: Guil in front of a hazy blue room that fades to transparent), `guil-desk.webp` (Podcasts photo: Guil at his desk mic, same treatment), `guil-portrait.webp` (the earlier About headshot; no longer used on the page), `guil.jpg` (headshot photo, used by the JSON-LD), `banner-bg.jpg` (studio photo; no longer used on the page). |
 | `og-image.jpg` | 1200×630 link-preview image (portrait, name, headline, learner count, the dog). |
 | `192.png`, `512.png`, `manifest.webmanifest` | Icons and web manifest. |
 | `llms.txt` | Plain-text summary of the site for AI assistants. Must mirror `index.html`. |
@@ -35,7 +35,7 @@ Then open http://localhost:4599.
 
 ## Content model
 
-Courses, Speaking, and Writing are lists of links. Every entry uses this exact markup:
+Courses, Speaking & writing, and Podcasts are lists of links. Every entry uses this exact markup:
 
 ```html
 <a href="URL" target="_blank" rel="noopener"><span class="t">Title</span><span class="m">Platform or venue</span></a>
@@ -43,7 +43,7 @@ Courses, Speaking, and Writing are lists of links. Every entry uses this exact m
 
 - Newest entries go first.
 - `#courses` has two lists: the curated `.list` shown by default (keep it at 8 items), and `#courses-extra`, hidden until "View all courses" is clicked.
-- `#speaking` flows its list into two balanced columns, so new entries need no layout change. `#writing` is one column of words with the photo beside it: keep it to about seven items, or the text outgrows the photo.
+- `#speaking` flows its list into two balanced columns, so new entries need no layout change. It holds talks, webinars, panels, and short presenter videos such as Token Talk, with articles at the end. `#podcasts` holds podcast interviews and livestreams, in one column of words with the photo beside it: keep it to about eight items, or the text outgrows the photo.
 - Escape `&` as `&amp;` in titles and platforms.
 
 ### Recent videos (`#videos`)
@@ -83,9 +83,9 @@ The site is deliberately editorial and refined. Keep it that way.
 - Corners: the video player uses `--radius` (10px). Everything else stays square or nearly square.
 - The hero and footer drawings are inline SVG in `index.html` (`.scene`), the same studio by day and after dark. Keep them simple: thin line, solid ink, one spot color. Everything stands on the floor line: each drawing is clipped at `y=0`, and the solid floor line is drawn last, so nothing shows through or below it. Draw real things from photos (the camera is the actual teleprompter rig in `assets/banner-bg.jpg`), not generic icons. Colors come from the variables on `.scene`, `.scene-night`, and `.scene-night .dog` in `style.css`.
 - The About photo is Guil from the waist up, cut out in natural color, in front of the real room he was standing in. The room is blurred, tinted blue, and fades into the paper on every side, with no hard edge anywhere. Guil carries the same cool blue grade: deep navy in the hair and clothes, slightly cooler skin. Never relight or retouch the face, and don't tint him further. No box, frame, or drop shadow. He stands at the left on the section's bottom edge, which crops him just below his rolled cuffs, to balance the hero drawing on the right. The haze may run off the left of the screen but must end before the bio. The size is settled (835px wide file on desktop): 767px was a little small and 920px too big. Don't put drawings on or around it. The "About" heading is visually hidden.
-- The Writing photo mirrors About: words left, Guil right, standing on the section's bottom edge, on the `--paper-2` band. It is a still from the Mastra course with the same blue grade as About. The hexagon wall lights keep a little of their original pink, and nothing else in the photo does. The closet door was removed on purpose. The mic arm runs off the right of the page, and the haze must end before the list. If you replace either photo, compare the two side by side: they should look like one shoot.
-- No more photos of Guil. About, Writing, and the video thumbnails are the limit; more felt self-absorbed. Speaking is words only.
-- Speaking and Writing fill the full page width. A list packed to the left with an empty right third was rejected.
+- The Podcasts photo mirrors About: words left, Guil right, standing on the section's bottom edge, on the `--paper-2` band. It is a still from the Mastra course with the same blue grade as About. The hexagon wall lights keep a little of their original pink, and nothing else in the photo does. The closet door was removed on purpose. The mic arm runs off the right of the page, and the haze must end before the list. If you replace either photo, compare the two side by side: they should look like one shoot.
+- No more photos of Guil. About, Podcasts, and the video thumbnails are the limit; more felt self-absorbed. Speaking & writing is words only.
+- Speaking & writing and Podcasts fill the full page width. A list packed to the left with an empty right third was rejected.
 - Every line must separate two things. No top border on a list (its heading already starts it), and no border where the background color already changes. The only section divider is between two sections that share a background.
 - Align to shared edges: row text, thumbnails, and headings start on the same left edge, and right-hand labels end on the same right edge.
 - The hero's floor line stays plain and full width. A dip in it, cutting it short, and moving the portrait on scroll were all tried to link hero and About, and rejected. The only link is the dog: she looks down toward Guil while the page is scrolled to About.
