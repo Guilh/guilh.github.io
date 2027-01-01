@@ -129,7 +129,7 @@ nav[aria-label="Main"].is-scrolled{
 /* On desktop the whole studio, floor line included, fits a laptop window (about 780px tall). */
 @media (min-width:1101px){
   .standfirst{font-size:21px;line-height:1.55;letter-spacing:-.005em;max-width:660px;}   /* same setting as the bio below it */
-  .hero-in{padding-top:calc(var(--nav-h) + 48px);padding-bottom:115.45px;}   /* 148px less the subheading's third line, so the drawing stays put */
+  .hero-in{padding-top:calc(var(--nav-h) + 48px);padding-bottom:148px;}
   .hero .scene{width:min(630px,56vw - 44px);}
   .hero-kicker{margin-bottom:22px;}
 }
@@ -151,7 +151,7 @@ nav[aria-label="Main"].is-scrolled{
 .bio p{margin:0 0 20px;font-size:21px;line-height:1.55;letter-spacing:-.005em;color:var(--ink);text-wrap:pretty;}
 .bio p + p{color:var(--soft);}
 /* Small laptop windows: keep the bio to the same number of lines, so no gap opens above the photo */
-@media (min-width:1101px) and (max-width:1219px){.standfirst,.bio p:not(.cap){font-size:19px;}.hero-in{padding-bottom:118.55px;}}
+@media (min-width:1101px) and (max-width:1219px){.standfirst,.bio p:not(.cap){font-size:19px;}}
 @media (min-width:1101px) and (max-width:1150px){.bio{padding:54px 0 60px;}}
 .bio a{color:var(--accent);text-decoration:underline 1px rgba(116,41,28,0.4);text-underline-offset:6px;text-decoration-skip-ink:none;transition:.2s;}
 .bio a:hover{background:var(--accent);color:var(--paper);text-decoration-color:var(--accent);}
