@@ -35,12 +35,20 @@ Then open http://localhost:4599.
 
 ## Content model
 
-Courses, Speaking & writing, and Podcasts are lists of links. Every entry uses this exact markup:
+Courses, Speaking & writing, and Podcasts are lists of links. Every entry in Speaking & writing and Podcasts uses this exact markup:
 
 ```html
 <a href="URL" target="_blank" rel="noopener"><span class="t">Title</span><span class="m">Platform or venue</span></a>
 ```
 
+Courses use the same markup with the platform's logo first:
+
+```html
+<a href="URL" target="_blank" rel="noopener"><svg class="logo" aria-hidden="true"><use href="#logo-NAME"/></svg><span class="t">Title</span><span class="m">Platform</span></a>
+```
+
+- `NAME` is `mastra`, `github`, `linkedin`, `scrimba`, `coursera`, `freecodecamp`, `treehouse`, or `youtube`. When a course has two platforms, use the first one's logo.
+- For a new platform, add a `<symbol>` to `.logos` at the top of `#courses`: the company's real one-color logo, never redrawn, centered in a 46px square and sized by eye to match the others. LinkedIn is only its "in", because the blue square stands in for its own.
 - Newest entries go first.
 - `#courses` has two lists: the curated `.list` shown by default (keep it at 8 items), and `#courses-extra`, hidden until "View all courses" is clicked.
 - `#speaking` flows its list into two balanced columns, so new entries need no layout change. It holds talks, webinars, panels, and short presenter videos such as Token Talk, with articles at the end. `#podcasts` holds podcast interviews and livestreams, in one column of words with the photo beside it: keep it to about eight items, or the text outgrows the photo.
@@ -78,7 +86,7 @@ When you change content in `index.html`, check these too:
 
 The site is deliberately editorial and refined. Keep it that way.
 
-- Use only the tokens in `style.css` `:root`: cool paper, charcoal ink, oxblood accent, copper. Don't introduce new colors ad hoc.
+- Use only the tokens in `style.css` `:root`: cool paper, charcoal ink, oxblood accent, copper, and the deep blue `--slate`, which is only for the course logo squares. Don't introduce new colors ad hoc.
 - Type: Fraunces (display, italic serif kickers) and Hanken Grotesk (body, everywhere). The hero subheading and the bio share one size and setting at every width. Never mix in a second sans. Use curly apostrophes in visible text.
 - Corners: the video player uses `--radius` (10px). Everything else stays square or nearly square.
 - The hero and footer drawings are inline SVG in `index.html` (`.scene`), the same studio by day and after dark. Keep them simple: thin line, solid ink, one spot color. Everything stands on the floor line: each drawing is clipped at `y=0`, and the solid floor line is drawn last, so nothing shows through or below it. Draw real things from photos (the camera is the actual teleprompter rig in `assets/banner-bg.jpg`), not generic icons. Colors come from the variables on `.scene`, `.scene-night`, and `.scene-night .dog` in `style.css`.
@@ -87,6 +95,7 @@ The site is deliberately editorial and refined. Keep it that way.
 - No more photos of Guil. About, Podcasts, and the video thumbnails are the limit; more felt self-absorbed. Speaking & writing is words only.
 - Speaking & writing and Podcasts fill the full page width. A list packed to the left with an empty right third was rejected.
 - Every line must separate two things. No top border on a list (its heading already starts it), and no border where the background color already changes. The only section divider is between two sections that share a background.
+- Selected courses is two columns with every logo in the same small deep blue square (`--slate`, logo in `--paper`, dark red on hover). The top of the square is level with the top of the title on every row and at every width. The titles lead and the logos sit back: 36px on desktop, because 46px took too much attention. Rejected: bare logos (their different shapes looked sloppy), black squares (too dark), light gray squares (too light), mid-gray squares (dull), row lines, grouping by platform, and illustrated layouts.
 - Align to shared edges: row text, thumbnails, and headings start on the same left edge, and right-hand labels end on the same right edge.
 - The hero's floor line is full width and dark ink: flat under the studio, with a slight, playful wave to the left and past the mic stand. Keep the wave subtle. Rejected: a dip, cutting it short, moving the portrait on scroll, a tinted floor instead of a line, fading ends, a loop, a cable attached to the camera, and props on the line. The only link is the dog: she looks down toward Guil while the page is scrolled to About.
 - The hero is framed as one scene: on desktop it fits a laptop window (about 780px tall) with the floor line and the dog showing, and the camera stands over the first line of the bio.

@@ -14,6 +14,7 @@
   --line:rgba(34,38,43,0.17);
   --accent:#74291C;     /* oxblood */
   --accent-deep:#551C12;
+  --slate:#35485A;      /* deep blue from the photos; course logo squares only */
   --ochre:#C77A45;      /* copper complement */
   --espresso:#1C1F23;   /* footer base */
   --serif:'Fraunces',Georgia,serif;
@@ -247,9 +248,29 @@ section.blk{padding:80px 0;}
 section.blk + section.blk{border-top:1px solid var(--line);}   /* only where two sections share a background */
 .blk-head{margin-bottom:40px;}
 .list-more{margin-top:44px;}
-.courses-extra{border-top:1px solid var(--line);}   /* the divider between the 8th and 9th course */
 .courses-extra[hidden]{display:none;}
-#courses .blk-head{margin-bottom:20px;}   /* + the first row's own padding */
+
+/* Courses: two columns on the same edges as Speaking & writing. Every platform logo sits in the
+   same small blue square, level with the top of the title's letters. --logo-top is measured from
+   the rendered type, so check it again if the type here changes.
+   Space runs largest under the heading, then above "View all courses", then between rows. */
+#courses{--logo:36px;--logo-top:6px;--logo-gap:19px;--row-gap:52px;}
+#courses .blk-head{margin-bottom:64px;}
+#courses .list{display:grid;grid-template-columns:1fr 1fr;gap:var(--row-gap) 64px;align-items:start;}
+#courses .list[hidden]{display:none;}
+#courses .courses-extra{margin-top:var(--row-gap);}
+#courses .list-more{margin-top:62px;}
+#courses .list a{grid-template-columns:var(--logo) minmax(0,1fr);gap:0 var(--logo-gap);align-items:start;padding:0;border:0;}
+#courses .list a:hover{background:none;box-shadow:none;}
+#courses .logo{
+  grid-row:1 / 3;width:var(--logo);height:var(--logo);margin-top:var(--logo-top);
+  background:var(--slate);fill:var(--paper);border-radius:3px;transition:background .2s;
+}
+#courses .list a:hover .logo{background:var(--accent);}
+#courses .t{font-size:25px;line-height:31px;letter-spacing:-.012em;text-wrap:balance;}
+#courses .m{margin-top:5px;font-size:16px;line-height:22px;text-align:left;white-space:normal;}
+#courses .nb{white-space:nowrap;}
+.logos{display:none;}
 
 /* Speaking: two balanced columns across the full page width, labels on each column's right edge.
    Every row draws its line on top; the clip hides the one above each column, so lines only sit between rows. */
@@ -401,10 +422,15 @@ footer{position:relative;background:var(--espresso);color:var(--paper);overflow:
   /* The photo starts where the list ends, and shrinks so his hands stay on the page. */
   .podcasts-photo{width:min(984px,(100vw - 494px) * 1.45);}
   #speaking .list{column-gap:40px;}
+  #courses{--logo-top:5px;}
+  #courses .list{column-gap:40px;}
+  #courses .t{font-size:23px;line-height:29px;}
 }
 @media (max-width:1100px){
   .hero .scene{width:540px;}
   .foot-row{--scene-w:540px;}
+  #courses{--logo:34px;--logo-top:6px;--logo-gap:17px;}
+  #courses .t{font-size:21px;line-height:27px;}
   #speaking .list .t,#podcasts .list .t{font-size:17.5px;}
   #speaking .list .m,#podcasts .list .m{font-size:13.5px;}
   .podcasts .wrap{min-height:520px;}
@@ -416,6 +442,10 @@ footer{position:relative;background:var(--espresso);color:var(--paper);overflow:
 }
 @media (max-width:1000px){
   .standfirst,.bio p:not(.cap){font-size:18px;}   /* narrowest two-column layout */
+  #courses{--row-gap:39px;}
+  #courses .blk-head{margin-bottom:50px;}
+  #courses .list{grid-template-columns:minmax(0,1fr);}
+  #courses .list-more{margin-top:47px;}
   #speaking .list{columns:1;}
   #speaking .list .t,#podcasts .list .t{font-size:20px;}
   #speaking .list .m,#podcasts .list .m{font-size:14px;}
@@ -460,6 +490,11 @@ footer{position:relative;background:var(--espresso);color:var(--paper);overflow:
   section[id],footer[id]{scroll-margin-top:16px;}
   .list a{grid-template-columns:minmax(0,1fr);gap:4px;padding-top:22px;padding-bottom:22px;}
   .list .m{text-align:left;}
+  #courses{--logo-top:7px;--logo-gap:16px;--row-gap:36px;}
+  #courses .blk-head{margin-bottom:48px;}
+  #courses .list-more{margin-top:46px;}
+  #courses .t{line-height:28px;}
+  #courses .m{font-size:15px;}
   #speaking .list a{gap:2px;}
   .podcasts .list .t{margin-right:0;}
   .podcasts .list .m{display:block;margin-top:2px;}
